@@ -97,7 +97,7 @@ const Navbar = () => {
   return (
     <nav
       aria-label="Primary Navigation"
-      className="fixed top-0 left-0 right-0 z-50 bg-background/92 backdrop-blur-md border-b border-border/80"
+      className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-md border-b border-border/80 shadow-[0_1px_12px_rgba(15,18,24,0.06)]"
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-3.5">
         {/* Monogram & Name */}
