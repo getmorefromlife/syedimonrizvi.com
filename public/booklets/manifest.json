@@ -1,0 +1,598 @@
+{
+  "booklets": [
+    {
+      "id": "3-purposes-imams",
+      "title": "Three Purposes of the Imams (as)",
+      "category": "Religious",
+      "description": "Understanding the three fundamental purposes and roles of the divinely appointed Imams",
+      "author": "Maulana Syed Imon Rizvi",
+      "variants": {
+        "en": {
+          "language": "en",
+          "pdfUrl": "pdfs/Three_Purposes_Imams.pdf"
+        }
+      }
+    },
+    {
+      "id": "aya-birr",
+      "title": "Āyat ul-Birr — Analysis of Verse 177 of Surah Al-Baqarah",
+      "category": "Religious",
+      "description": "An in-depth analysis of the comprehensive verse on righteousness (Birr) from Surah Al-Baqarah",
+      "author": "Maulana Syed Imon Rizvi",
+      "variants": {
+        "en": {
+          "language": "en",
+          "pdfUrl": "pdfs/Aya_Birr_English.pdf"
+        },
+        "ur": {
+          "language": "ur",
+          "pdfUrl": "pdfs/Aaya_Birr_Urdu.pdf"
+        }
+      }
+    },
+    {
+      "id": "adhan-reforms",
+      "title": "Adhan Reforms",
+      "category": "Religious",
+      "description": "Examining the call to prayer (Adhan) and proposed reforms from an Islamic perspective",
+      "author": "Maulana Syed Imon Rizvi",
+      "variants": {
+        "en": {
+          "language": "en",
+          "pdfUrl": "pdfs/Adhan_Reforms_English.pdf"
+        },
+        "ur": {
+          "language": "ur",
+          "pdfUrl": "pdfs/Adhan_Reforms_Urdu.pdf"
+        }
+      }
+    },
+    {
+      "id": "finding-our-way-back",
+      "title": "Finding Our Way Back — Arafah",
+      "category": "Religious",
+      "description": "A reflective exploration on the meaning of Arafah and finding our spiritual way back",
+      "author": "Maulana Syed Imon Rizvi",
+      "variants": {
+        "en": {
+          "language": "en",
+          "pdfUrl": "pdfs/Finding_Our_Way_Back.pdf"
+        }
+      }
+    },
+    {
+      "id": "azadi",
+      "title": "Azadi (Freedom)",
+      "category": "Social",
+      "description": "A discussion on the concept of freedom (Azadi) from an Islamic perspective",
+      "author": "Maulana Syed Imon Rizvi",
+      "variants": {
+        "en": {
+          "language": "en",
+          "pdfUrl": "pdfs/Azadi_English.pdf"
+        },
+        "ur": {
+          "language": "ur",
+          "pdfUrl": "pdfs/Azadi_Urdu.pdf"
+        }
+      }
+    },
+    {
+      "id": "food-ethics",
+      "title": "Food Ethics in Islam",
+      "category": "Ethical",
+      "description": "Islamic principles and guidelines regarding food consumption, ethics, and mindfulness",
+      "author": "Maulana Syed Imon Rizvi",
+      "variants": {
+        "en": {
+          "language": "en",
+          "pdfUrl": "pdfs/Food_Ethics_Islam.pdf"
+        }
+      }
+    },
+    {
+      "id": "truth-of-islam",
+      "title": "Truth of Islam & Qalb-e-Islam",
+      "category": "Religious",
+      "description": "Exploring the heart of Islam and the truth of faith through the teachings of Imam Ali (as)",
+      "author": "Maulana Syed Imon Rizvi",
+      "variants": {
+        "en": {
+          "language": "en",
+          "pdfUrl": "pdfs/Truth_of_Islam_English.pdf"
+        },
+        "ur": {
+          "language": "ur",
+          "pdfUrl": "pdfs/Qalb_e_Islam_Urdu.pdf"
+        }
+      }
+    },
+    {
+      "id": "izzah",
+      "title": "Izzah (Honour & Dignity)",
+      "category": "Ethical",
+      "description": "The Islamic concept of Izzah — true honour, dignity, and self-respect in light of Imam Ali's teachings",
+      "author": "Maulana Syed Imon Rizvi",
+      "variants": {
+        "en": {
+          "language": "en",
+          "pdfUrl": "pdfs/Izzah_English.pdf"
+        },
+        "ur": {
+          "language": "ur",
+          "pdfUrl": "pdfs/Izzat_Urdu.pdf"
+        }
+      }
+    },
+    {
+      "id": "khadijah",
+      "title": "Hazrat Khadija (sa)",
+      "category": "Religious",
+      "description": "The life, virtues, and legacy of Hazrat Khadija (sa), mother of believers",
+      "author": "Maulana Syed Imon Rizvi",
+      "variants": {
+        "en": {
+          "language": "en",
+          "pdfUrl": "pdfs/Khadijah_English.pdf"
+        },
+        "ur": {
+          "language": "ur",
+          "pdfUrl": "pdfs/Khadijah_Urdu.pdf"
+        }
+      }
+    },
+    {
+      "id": "smile-and-laugh",
+      "title": "The Smile and the Laugh — With Imam Ali (as)",
+      "category": "Ethical",
+      "description": "Reflections on humour, laughter, and the etiquette of joy from the teachings of Imam Ali (as)",
+      "author": "Maulana Syed Imon Rizvi",
+      "variants": {
+        "en": {
+          "language": "en",
+          "pdfUrl": "pdfs/Smile_Laugh_English.pdf"
+        },
+        "ur": {
+          "language": "ur",
+          "pdfUrl": "pdfs/Laughing_Imam_Ali_Urdu.pdf"
+        }
+      }
+    },
+    {
+      "id": "mantiq-story-book",
+      "title": "Mantiq Story Book",
+      "category": "Ethical",
+      "description": "A story-based approach to learning logic (Mantiq) for young readers",
+      "author": "Maulana Syed Imon Rizvi",
+      "variants": {
+        "ur": {
+          "language": "ur",
+          "pdfUrl": "pdfs/Mantiq_Story_Book.pdf"
+        }
+      }
+    },
+    {
+      "id": "waajibaat-mustahabaat",
+      "title": "Waajibaat & Mustahabaat — Obligations & Recommendations",
+      "category": "Religious",
+      "description": "A practical guide to Islamic obligations (Waajibaat) and recommended acts (Mustahabaat)",
+      "author": "Maulana Syed Imon Rizvi",
+      "variants": {
+        "en": {
+          "language": "en",
+          "pdfUrl": "pdfs/Waajibaat_First_English.pdf"
+        },
+        "ur": {
+          "language": "ur",
+          "pdfUrl": "pdfs/Waajibaat_Pahlay_Urdu.pdf"
+        }
+      }
+    },
+    {
+      "id": "aql-kasauti",
+      "title": "Aql kee Kasauti — The Test of Intellect",
+      "category": "Ethical",
+      "description": "Understanding how intellect (Aql) serves as a criterion for moral and spiritual decisions",
+      "author": "Maulana Syed Imon Rizvi",
+      "variants": {
+        "ur": {
+          "language": "ur",
+          "pdfUrl": "pdfs/Aql_Kasauti_Permits.pdf"
+        }
+      }
+    },
+    {
+      "id": "rethink-question",
+      "title": "Rethink and Question",
+      "category": "Social",
+      "description": "Encouraging critical thinking and the courage to question assumptions in faith and daily life",
+      "author": "Maulana Syed Imon Rizvi",
+      "variants": {
+        "en": {
+          "language": "en",
+          "pdfUrl": "pdfs/Rethink_Question_English.pdf"
+        },
+        "ur": {
+          "language": "ur",
+          "pdfUrl": "pdfs/Rethink_Question_Urdu.pdf"
+        }
+      }
+    },
+    {
+      "id": "salawaat-shabaniya",
+      "title": "Salawaat-e-Sha'baniya",
+      "category": "Religious",
+      "description": "The special salutations (Salawaat) recommended for the month of Sha'ban, with reflections",
+      "author": "Maulana Syed Imon Rizvi",
+      "variants": {
+        "ur": {
+          "language": "ur",
+          "pdfUrl": "pdfs/Salawaat_Shabaniya_Urdu.pdf"
+        }
+      }
+    },
+    {
+      "id": "sigma-book",
+      "title": "The Secret of Education (Raaz-e-Taleem)",
+      "category": "Ethical",
+      "description": "Unlocking the secrets of effective education and learning from an Islamic perspective",
+      "author": "Maulana Syed Imon Rizvi",
+      "variants": {
+        "en": {
+          "language": "en",
+          "pdfUrl": "pdfs/Sigma_English.pdf"
+        },
+        "ur": {
+          "language": "ur",
+          "pdfUrl": "pdfs/Sigma_Urdu.pdf"
+        }
+      }
+    },
+    {
+      "id": "domestic-violence",
+      "title": "Domestic Violence (Tashaddud)",
+      "category": "Social",
+      "description": "An Islamic perspective on domestic violence, addressing misconceptions and offering guidance",
+      "author": "Maulana Syed Imon Rizvi",
+      "variants": {
+        "en": {
+          "language": "en",
+          "pdfUrl": "pdfs/Domestic_Violence_English.pdf"
+        },
+        "ur": {
+          "language": "ur",
+          "pdfUrl": "pdfs/Domestic_Violence_Urdu.pdf"
+        }
+      }
+    },
+    {
+      "id": "when-logic-speaks",
+      "title": "When Logic Speaks",
+      "category": "Ethical",
+      "description": "Exploring the role of reason and logic in faith, parenting, and everyday decisions",
+      "author": "Maulana Syed Imon Rizvi",
+      "variants": {
+        "en": {
+          "language": "en",
+          "pdfUrl": "pdfs/When_Logic_Speaks_English.pdf"
+        },
+        "ur": {
+          "language": "ur",
+          "pdfUrl": "pdfs/When_Logic_Speaks_Urdu.pdf"
+        }
+      }
+    },
+    {
+      "id": "wisdom-of-imam-hasan",
+      "title": "The Wisdom of Imam Hasan (as)",
+      "category": "Religious",
+      "description": "The wisdom, teachings, and legacy of Imam Hasan al-Mujtaba (as)",
+      "author": "Maulana Syed Imon Rizvi",
+      "variants": {
+        "en": {
+          "language": "en",
+          "pdfUrl": "pdfs/Wisdom_Imam_Hasan_English.pdf"
+        },
+        "ur": {
+          "language": "ur",
+          "pdfUrl": "pdfs/Wisdom_Imam_Hasan_Urdu.pdf"
+        }
+      }
+    },
+    {
+      "id": "zarar-rasaani",
+      "title": "Zarar Rasaani — On Causing Harm",
+      "category": "Ethical",
+      "description": "Islamic teachings on avoiding harm (Zarar) to others, based on the message of Mohsin Qiraati",
+      "author": "Maulana Syed Imon Rizvi",
+      "variants": {
+        "en": {
+          "language": "en",
+          "pdfUrl": "pdfs/Zarar_Rasaani.pdf"
+        }
+      }
+    },
+    {
+      "id": "ramadhan",
+      "title": "Ramadhan — Month of Reflection",
+      "category": "Religious",
+      "description": "Reflections on the spiritual significance of Ramadhan and how to make the most of this blessed month",
+      "author": "Maulana Syed Imon Rizvi",
+      "variants": {
+        "en": {
+          "language": "en",
+          "pdfUrl": "pdfs/Ramadhan_English.pdf"
+        },
+        "ur": {
+          "language": "ur",
+          "pdfUrl": "pdfs/Ramadhan_Urdu.pdf"
+        }
+      }
+    },
+    {
+      "id": "azadari",
+      "title": "Azadari — Mourning for Imam Hussain (as)",
+      "category": "Religious",
+      "description": "Understanding the significance of Azadari (mourning) for Imam Hussain (as) and its spiritual impact",
+      "author": "Maulana Syed Imon Rizvi",
+      "variants": {
+        "ur": {
+          "language": "ur",
+          "pdfUrl": "pdfs/Azadari.pdf"
+        }
+      }
+    },
+    {
+      "id": "balancing-faith",
+      "title": "Balancing Faith and Worldly Life",
+      "category": "Ethical",
+      "description": "Navigating the balance between spiritual devotion and worldly responsibilities in modern life",
+      "author": "Maulana Syed Imon Rizvi",
+      "variants": {
+        "en": {
+          "language": "en",
+          "pdfUrl": "pdfs/Balancing_Faith_English.pdf"
+        },
+        "ur": {
+          "language": "ur",
+          "pdfUrl": "pdfs/Balancing_Faith_Urdu.pdf"
+        },
+        "de": {
+          "language": "de",
+          "pdfUrl": "pdfs/Balancing_Faith_German.pdf"
+        }
+      }
+    },
+    {
+      "id": "aligile",
+      "title": "Aligile — Reflections on Imam Ali (as)",
+      "category": "Religious",
+      "description": "Reflections and lessons inspired by the life and teachings of Imam Ali ibn Abi Talib (as)",
+      "author": "Maulana Syed Imon Rizvi",
+      "variants": {
+        "ur": {
+          "language": "ur",
+          "pdfUrl": "pdfs/Aligile.pdf"
+        },
+        "ar": {
+          "language": "ar",
+          "pdfUrl": "pdfs/Aligile_Arabic.pdf"
+        }
+      }
+    },
+    {
+      "id": "aatishbaazi",
+      "title": "Aatishbaazi — The Harms of Fireworks",
+      "category": "Social",
+      "description": "Examining the social, ethical, and physical harms of fireworks (Aatishbaazi) in light of Islamic values",
+      "author": "Maulana Syed Imon Rizvi",
+      "variants": {
+        "en": {
+          "language": "en",
+          "pdfUrl": "pdfs/Fireworks_Harms_English.pdf"
+        },
+        "ur": {
+          "language": "ur",
+          "pdfUrl": "pdfs/Aatish_Baazi_Urdu.pdf"
+        }
+      }
+    },
+    {
+      "id": "art-cinema-ethics",
+      "title": "Art, Cinema and Ethics",
+      "category": "Ethical",
+      "description": "An Islamic examination of art, cinema, entertainment, and their ethical dimensions",
+      "author": "Maulana Syed Imon Rizvi",
+      "variants": {
+        "en": {
+          "language": "en",
+          "pdfUrl": "pdfs/Art_Cinema_Ethics_English.pdf"
+        },
+        "ur": {
+          "language": "ur",
+          "pdfUrl": "pdfs/Art_Cinema_Ethics_Urdu.pdf"
+        }
+      }
+    },
+    {
+      "id": "aatishbaazi-2025",
+      "title": "Aatish Baazi Urdu 2025",
+      "category": "Social",
+      "description": "A renewed examination of the fireworks issue, its harms, and Islamic rulings — updated 2025",
+      "author": "Maulana Syed Imon Rizvi",
+      "variants": {
+        "ur": {
+          "language": "ur",
+          "pdfUrl": "pdfs/Aatish_Baazi_2025_Urdu.pdf"
+        }
+      }
+    },
+    {
+      "id": "haqq-baatil",
+      "title": "Haqq aur Baatil — Truth and Falsehood",
+      "category": "Religious",
+      "description": "Distinguishing between truth (Haqq) and falsehood (Baatil) in belief and daily life",
+      "author": "Maulana Syed Imon Rizvi",
+      "variants": {
+        "ur": {
+          "language": "ur",
+          "pdfUrl": "pdfs/Haqq_Baatil_Urdu.pdf"
+        }
+      }
+    },
+    {
+      "id": "outspoken",
+      "title": "Outspoken — English Poetry",
+      "category": "Poetry",
+      "description": "A collection of bold, reflective English poetry on life, faith, and identity",
+      "author": "Maulana Syed Imon Rizvi",
+      "variants": {
+        "en": {
+          "language": "en",
+          "pdfUrl": "pdfs/Outspoken_Poetry.pdf"
+        }
+      }
+    },
+    {
+      "id": "a-bold-stroke",
+      "title": "A Bold Stroke — English Poetry",
+      "category": "Poetry",
+      "description": "Striking verses that explore courage, conviction, and the human spirit",
+      "author": "Maulana Syed Imon Rizvi",
+      "variants": {
+        "en": {
+          "language": "en",
+          "pdfUrl": "pdfs/A_Bold_Stroke_Poetry.pdf"
+        }
+      }
+    },
+    {
+      "id": "assalam-o-alaikum-universe",
+      "title": "Assalam-o-Alaikum O Universe — English Poetry",
+      "category": "Poetry",
+      "description": "A poetic greeting to the universe, weaving wonder and spiritual reflection",
+      "author": "Maulana Syed Imon Rizvi",
+      "variants": {
+        "en": {
+          "language": "en",
+          "pdfUrl": "pdfs/Assalam_o_Alaikum_Universe_Poetry.pdf"
+        }
+      }
+    },
+    {
+      "id": "take-your-freedom",
+      "title": "Take Your Freedom — English Poetry",
+      "category": "Poetry",
+      "description": "Poems on liberation, self-discovery, and the courage to chart your own path",
+      "author": "Maulana Syed Imon Rizvi",
+      "variants": {
+        "en": {
+          "language": "en",
+          "pdfUrl": "pdfs/Take_Your_Freedom_Poetry.pdf"
+        }
+      }
+    },
+    {
+      "id": "find-your-soul",
+      "title": "Find Your Soul — English Poetry",
+      "category": "Poetry",
+      "description": "An introspective poetic journey into the depths of the soul and meaning",
+      "author": "Maulana Syed Imon Rizvi",
+      "variants": {
+        "en": {
+          "language": "en",
+          "pdfUrl": "pdfs/Find_Your_Soul_Poetry.pdf"
+        }
+      }
+    },
+    {
+      "id": "titliyaan",
+      "title": "Titliyaan — Urdu Poetry Collection",
+      "category": "Poetry",
+      "description": "A collection of Urdu poetry reflecting on love, loss, and the beauty of fleeting moments",
+      "author": "Maulana Syed Imon Rizvi",
+      "variants": {
+        "ur": {
+          "language": "ur",
+          "pdfUrl": "pdfs/Titliyaan_Urdu.pdf"
+        }
+      }
+    },
+    {
+      "id": "risalat-ul-huqooq",
+      "title": "Risalat ul Huqooq — Treatise on Rights",
+      "category": "Religious",
+      "description": "Imam Zain-ul-Abidin's (as) treatise on rights, presented in four languages with an English index",
+      "author": "Maulana Syed Imon Rizvi",
+      "variants": {
+        "en": {
+          "language": "en",
+          "pdfUrl": "pdfs/Risalat_ul_Huqooq_4Lang.pdf"
+        },
+        "ur": {
+          "language": "ur",
+          "pdfUrl": "pdfs/Risalat_ul_Huqooq_4Lang.pdf"
+        },
+        "ar": {
+          "language": "ar",
+          "pdfUrl": "pdfs/Risalat_ul_Huqooq_4Lang.pdf"
+        },
+        "fa": {
+          "language": "fa",
+          "pdfUrl": "pdfs/Risalat_ul_Huqooq_4Lang.pdf"
+        }
+      }
+    },
+    {
+      "id": "hadith-e-kisaa",
+      "title": "Hadith-e-Kisaa — The Tradition of the Cloak",
+      "category": "Religious",
+      "description": "The blessed tradition of Hadith-e-Kisaa, narrating the event of the cloak and the Ahlul Bayt",
+      "author": "Maulana Syed Imon Rizvi",
+      "variants": {
+        "ur": {
+          "language": "ur",
+          "pdfUrl": "pdfs/Hadith_e_Kisaa_Urdu.pdf"
+        }
+      }
+    },
+    {
+      "id": "two-words-hadith",
+      "title": "Two Words Hadith",
+      "category": "Religious",
+      "description": "A concise exploration of the profound meaning behind a two-word prophetic tradition",
+      "author": "Maulana Syed Imon Rizvi",
+      "variants": {
+        "en": {
+          "language": "en",
+          "pdfUrl": "pdfs/Two_Words_Hadith.pdf"
+        },
+        "ur": {
+          "language": "ur",
+          "pdfUrl": "pdfs/Two_Words_Hadith.pdf"
+        },
+        "ar": {
+          "language": "ar",
+          "pdfUrl": "pdfs/Two_Words_Hadith.pdf"
+        },
+        "fa": {
+          "language": "fa",
+          "pdfUrl": "pdfs/Two_Words_Hadith.pdf"
+        }
+      }
+    },
+    {
+      "id": "misqaal-e-zarra",
+      "title": "Misqaal-e-Zarra aur Hikmat-e-Makaan",
+      "category": "Religious",
+      "description": "A reflective Urdu work exploring the speck of dust (Misqaal-e-Zarra) as a lens for understanding the divine wisdom in creation and the perfection of Allah's design.",
+      "author": "Maulana Syed Imon Rizvi",
+      "variants": {
+        "ur": {
+          "language": "ur",
+          "pdfUrl": "pdfs/Misqaal_e_Zarra_Hikmat_e_Makaan_Urdu.pdf"
+        }
+      }
+    }
+  ]
+}

@@ -1,89 +1,96 @@
 import { motion } from "framer-motion";
-import { BarChart3, RefreshCw, Calendar, Lightbulb } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Mic, GraduationCap, PenTool, Compass, ArrowRight } from "lucide-react";
 
-const services = [
+const engagements = [
   {
-    icon: Lightbulb,
-    title: "Aligile Ethos — Agile Transformation",
+    icon: Mic,
+    eyebrow: "Conferences & Universities",
+    title: "Keynote Speaking & Lectures",
     description:
-      "Foundational Agile coaching that integrates classical wisdom on leadership, ethics, and justice with modern Agile practices to remedy procedural drift.",
-    price: "Custom Quote",
-    cta: "Get in Touch",
+      "Authoritative keynotes and scholarly addresses on classical Islamic thought, ethical leadership, poetry and human meaning, and the Aligile Ethos for global conferences and academic forums.",
+    cta: "Invite to Speak",
   },
   {
-    icon: BarChart3,
-    title: "SAP & Cloud Transformation",
+    icon: GraduationCap,
+    eyebrow: "Global Cohorts & Institutions",
+    title: "International Teaching & Training",
     description:
-      "End-to-end SAP S/4HANA implementations, cloud migration (AWS, Azure), and enterprise AI strategy for operational excellence.",
-    price: "Custom Quote",
-    cta: "Get in Touch",
+      "Structured certification preparation and executive workshops in PMP®, PSM I & II, PAL I, Agile Leadership, and organizational transformation—delivered internationally online or on-site.",
+    cta: "Inquire About Training",
   },
   {
-    icon: RefreshCw,
-    title: "Scrum & Agile Certifications",
+    icon: PenTool,
+    eyebrow: "Authorship & Publishing",
+    title: "Writing, Books & Commissions",
     description:
-      "Certified workshops and coaching sessions — PSM I & II, PAL I, SAFe — to build high-performing agile teams from the ground up.",
-    price: "From $499",
-    cta: "Book a Session",
+      "Book commissions, scholarly articles, executive playbooks, poetry readings, and end-to-end publishing strategy for authors and institutions through Mercer & Mills.",
+    cta: "Discuss a Writing Project",
   },
   {
-    icon: Calendar,
-    title: "1-on-1 Mentorship",
+    icon: Compass,
+    eyebrow: "Enterprise & Executive",
+    title: "Agile, SAP & Cloud Advisory",
     description:
-      "Personalized guidance for career development, PMP certification, Agile leadership, and project management growth.",
-    price: "From $199/hr",
-    cta: "Schedule Now",
+      "Senior advisory for SAP S/4HANA core transformations, Cloud/AI delivery governance, and curing procedural drift through principled Agile operating models.",
+    cta: "Request Advisory",
   },
 ];
 
 const ServicesSection = () => {
   return (
-    <section id="services" className="section-padding bg-background relative">
-      <div className="max-w-6xl mx-auto">
+    <section id="services" className="section-padding celestial-gradient relative">
+      <div className="max-w-7xl mx-auto">
         <motion.div
-          initial={{ y: 30, opacity: 0 }}
+          initial={{ y: 20, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          transition={{ duration: 0.5 }}
+          className="max-w-3xl mb-14"
         >
-          <p className="text-sm font-semibold uppercase tracking-widest text-gold-dark mb-2 font-sans">
-            What I Offer
-          </p>
-          <h2 className="text-4xl md:text-5xl font-serif font-bold text-foreground">
-            Professional Services
+          <p className="eyebrow mb-3">Institutional &amp; Executive Engagements</p>
+          <h2 className="text-4xl md:text-5xl font-serif font-semibold text-foreground">
+            Speaking, Teaching, Writing &amp; Advisory
           </h2>
+          <p className="mt-4 text-base text-muted-foreground font-sans leading-relaxed">
+            Every engagement is tailored to your audience, institution, or leadership team. Reach out directly to discuss dates, curriculum, or publishing collaborations.
+          </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {services.map((s, i) => (
+        <div className="grid md:grid-cols-2 gap-6">
+          {engagements.map((e, i) => (
             <motion.div
-              key={s.title}
-              initial={{ y: 40, opacity: 0 }}
+              key={e.title}
+              initial={{ y: 24, opacity: 0 }}
               whileInView={{ y: 0, opacity: 1 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.15 }}
-              whileHover={{ y: -8 }}
-              className="glass-card-strong p-8 flex flex-col items-center text-center gap-5 group"
+              transition={{ duration: 0.45, delay: i * 0.08 }}
+              className="editorial-card-hover p-8 flex flex-col justify-between gap-6"
             >
-              <div className="w-16 h-16 rounded-2xl gold-gradient flex items-center justify-center shadow-lg group-hover:shadow-[0_8px_30px_rgba(196,164,80,0.35)] transition-shadow duration-300">
-                <s.icon size={28} className="text-primary-foreground" />
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <p className="eyebrow">{e.eyebrow}</p>
+                  <div className="w-10 h-10 rounded-md bg-muted flex items-center justify-center text-gold-dark">
+                    <e.icon size={18} />
+                  </div>
+                </div>
+                <h3 className="font-serif font-semibold text-2xl text-foreground">
+                  {e.title}
+                </h3>
+                <p className="text-sm text-muted-foreground font-sans leading-relaxed">
+                  {e.description}
+                </p>
               </div>
-              <h3 className="font-serif font-bold text-xl text-foreground">
-                {s.title}
-              </h3>
-              <p className="text-sm text-muted-foreground font-sans leading-relaxed">
-                {s.description}
-              </p>
-              <p className="font-serif font-bold text-2xl gold-text">
-                {s.price}
-              </p>
-              <a
-                href="/contact"
-                className="mt-auto inline-flex items-center gap-2 px-6 py-3 rounded-full gold-gradient text-primary-foreground font-semibold text-sm shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300"
-              >
-                {s.cta}
-              </a>
+
+              <div className="pt-5 border-t border-border/60">
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-foreground hover:text-gold-dark transition-colors"
+                >
+                  {e.cta}
+                  <ArrowRight size={13} />
+                </Link>
+              </div>
             </motion.div>
           ))}
         </div>

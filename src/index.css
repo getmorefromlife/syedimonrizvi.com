@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,48 +6,50 @@
 
 @layer base {
   :root {
-    --background: 40 33% 98%;
-    --foreground: 220 20% 20%;
+    --background: 40 33% 97%;
+    --foreground: 222 25% 11%;
 
     --card: 0 0% 100%;
-    --card-foreground: 220 20% 20%;
+    --card-foreground: 222 25% 11%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 20% 20%;
+    --popover-foreground: 222 25% 11%;
 
-    --primary: 42 78% 55%;
+    --primary: 40 54% 40%;
     --primary-foreground: 40 33% 98%;
 
-    --secondary: 210 40% 94%;
-    --secondary-foreground: 220 20% 25%;
+    --secondary: 38 22% 92%;
+    --secondary-foreground: 222 20% 18%;
 
-    --muted: 210 30% 96%;
-    --muted-foreground: 220 10% 50%;
+    --muted: 38 18% 93%;
+    --muted-foreground: 220 10% 42%;
 
-    --accent: 210 60% 92%;
-    --accent-foreground: 210 40% 30%;
+    --accent: 40 35% 91%;
+    --accent-foreground: 222 25% 14%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 210 20% 90%;
-    --input: 210 20% 90%;
-    --ring: 42 78% 55%;
+    --border: 36 16% 86%;
+    --input: 36 16% 86%;
+    --ring: 40 54% 40%;
 
-    --radius: 0.75rem;
+    --radius: 0.5rem;
 
-    /* Custom tokens */
-    --gold: 42 78% 55%;
-    --gold-light: 42 70% 70%;
-    --gold-dark: 42 80% 42%;
-    --celestial: 210 60% 92%;
-    --celestial-deep: 215 55% 85%;
-    --pearl: 40 33% 98%;
-    --alabaster: 40 20% 96%;
+    /* Archival Monograph & Prestige Tokens */
+    --gold: 40 54% 40%;
+    --gold-light: 42 56% 58%;
+    --gold-dark: 38 62% 32%;
+    --obsidian: 222 28% 8%;
+    --obsidian-soft: 222 22% 13%;
+    --celestial: 38 25% 94%;
+    --celestial-deep: 36 18% 88%;
+    --pearl: 40 33% 97%;
+    --alabaster: 38 24% 95%;
     --glass: 0 0% 100%;
-    --glass-border: 210 30% 92%;
-    --hero-gradient-start: 210 60% 97%;
-    --hero-gradient-end: 40 40% 97%;
+    --glass-border: 36 18% 86%;
+    --hero-gradient-start: 40 33% 97%;
+    --hero-gradient-end: 38 24% 94%;
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -65,42 +67,72 @@
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-background text-foreground font-sans antialiased;
+    @apply bg-background text-foreground font-sans antialiased selection:bg-[hsl(40,54%,40%)]/20 selection:text-foreground;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
   }
 }
 
 @layer components {
+  .editorial-card {
+    @apply bg-white border border-border/80 rounded-xl shadow-[0_2px_16px_rgba(15,18,24,0.04)] transition-all duration-300;
+  }
+
+  .editorial-card-hover {
+    @apply editorial-card hover:border-[hsl(40,54%,40%)]/45 hover:shadow-[0_12px_36px_rgba(15,18,24,0.08)];
+  }
+
+  .obsidian-band {
+    background-color: hsl(222, 28%, 8%);
+    color: hsl(40, 33%, 96%);
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.24em] text-[hsl(38,62%,32%)] font-sans;
+  }
+
+  .eyebrow-light {
+    @apply text-[11px] font-semibold uppercase tracking-[0.24em] text-[hsl(42,56%,62%)] font-sans;
+  }
+
+  .hairline {
+    @apply h-px bg-border/80 w-full;
+  }
+
+  /* Preserved component utilities for subpages & Agile Tools */
   .glass-card {
-    @apply bg-white/70 backdrop-blur-xl border border-white/50 shadow-[0_8px_32px_rgba(0,0,0,0.06)] rounded-2xl;
+    @apply bg-white/85 backdrop-blur-md border border-border/75 shadow-[0_4px_20px_rgba(15,18,24,0.04)] rounded-xl;
   }
 
   .glass-card-strong {
-    @apply bg-white/85 backdrop-blur-2xl border border-white/60 shadow-[0_12px_40px_rgba(0,0,0,0.08)] rounded-2xl;
+    @apply bg-white border border-border/85 shadow-[0_6px_24px_rgba(15,18,24,0.06)] rounded-xl;
   }
 
   .gold-gradient {
-    @apply bg-gradient-to-r from-[hsl(42,78%,55%)] to-[hsl(42,70%,65%)];
+    @apply bg-gradient-to-r from-[hsl(38,62%,32%)] to-[hsl(40,54%,42%)];
   }
 
   .gold-text {
-    @apply bg-gradient-to-r from-[hsl(42,80%,42%)] to-[hsl(42,78%,55%)] bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-[hsl(38,62%,30%)] to-[hsl(40,54%,44%)] bg-clip-text text-transparent;
   }
 
   .celestial-gradient {
-    background: linear-gradient(135deg, hsl(210, 60%, 97%) 0%, hsl(40, 40%, 97%) 50%, hsl(210, 50%, 96%) 100%);
+    background: linear-gradient(180deg, hsl(40, 33%, 97%) 0%, hsl(38, 25%, 95%) 100%);
   }
 
   .section-padding {
-    @apply px-6 py-20 md:px-12 lg:px-20 xl:px-32;
+    @apply px-6 py-20 md:px-12 lg:px-20 xl:px-28;
   }
 
   .orb {
-    @apply absolute rounded-full blur-3xl opacity-30 pointer-events-none;
+    @apply absolute rounded-full blur-3xl opacity-20 pointer-events-none;
   }
 }
 

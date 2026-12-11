@@ -1,21 +1,68 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ExternalLink, ChevronDown } from "lucide-react";
+import { Menu, X, ExternalLink, ChevronDown, ArrowUpRight } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 
-const navLinks = [
+interface NavItem {
+  label: string;
+  href: string;
+}
+
+interface ProjectLink {
+  label: string;
+  subtitle: string;
+  href: string;
+  external?: boolean;
+}
+
+const navLinks: NavItem[] = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Aligile", href: "/aligile" },
+  { label: "About & Credentials", href: "/about" },
   { label: "Books", href: "/books" },
-  { label: "Studio", href: "/studio" },
-  { label: "Tools", href: "/tools" },
-  { label: "Contact", href: "/contact" },
+  { label: "Aligile", href: "/aligile" },
+  { label: "Agile Tools", href: "/tools" },
 ];
 
-const projectsLinks = [
-  { label: "Portfolio", href: "/portfolio" },
-  { label: "Sacred Pages", href: "https://sacred-pages-booklets.pages.dev/", external: true },
+const projectLinks: ProjectLink[] = [
+  {
+    label: "SukhanStudio.com",
+    subtitle: "Urdu poetry scansion, rhyme & arooz platform",
+    href: "https://sukhanstudio.com",
+    external: true,
+  },
+  {
+    label: "SpecGlow SDD Studio",
+    subtitle: "Enterprise Spec-Driven Development engine",
+    href: "https://specglow-sdd-studio.vercel.app/",
+    external: true,
+  },
+  {
+    label: "Mercer & Mills",
+    subtitle: "Independent publishing & author studio",
+    href: "https://mercerandmills.com",
+    external: true,
+  },
+  {
+    label: "Religious Library",
+    subtitle: "38+ booklets & 63 PDFs in 5 languages",
+    href: "/books?category=Religious",
+  },
+  {
+    label: "Gumroad Store",
+    subtitle: "Direct digital books & editions",
+    href: "https://syedimon.gumroad.com/",
+    external: true,
+  },
+  {
+    label: "Liturgical Studio",
+    subtitle: "Original compositions & recitations",
+    href: "/studio",
+  },
+  {
+    label: "Creative Portfolio",
+    subtitle: "Calligraphy, typography & design",
+    href: "/portfolio",
+  },
 ];
 
 const Navbar = () => {
@@ -35,60 +82,71 @@ const Navbar = () => {
   }, []);
 
   const isActive = (path: string) => location.pathname === path;
-  const projectsActive = projectsLinks.some((l) => !l.external && isActive(l.href));
+  const projectsActive = projectLinks.some((l) => !l.external && isActive(l.href));
 
   return (
-    <motion.nav
-      initial={{ y: -40, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.7, ease: "easeOut" }}
-      className="fixed top-0 left-0 right-0 z-50 glass-card-strong border-b border-border/40"
+    <nav
+      aria-label="Primary Navigation"
+      className="fixed top-0 left-0 right-0 z-50 bg-background/92 backdrop-blur-md border-b border-border/80"
     >
-      <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
-        <Link to="/" className="font-serif text-xl font-bold gold-text">
-          S.I. Rizvi
+      <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-3.5">
+        {/* Monogram & Name */}
+        <Link to="/" className="flex items-center gap-3 group">
+          <span className="w-9 h-9 rounded-sm bg-[hsl(222,28%,8%)] text-[hsl(42,56%,62%)] font-serif font-semibold text-base flex items-center justify-center tracking-wider border border-[hsl(40,54%,40%)]/40">
+            SR
+          </span>
+          <div className="leading-tight">
+            <span className="block font-serif text-lg md:text-xl font-semibold tracking-tight text-foreground group-hover:text-gold-dark transition-colors">
+              Syed Imon Rizvi
+            </span>
+            <span className="hidden sm:block text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-sans">
+              Scholar · Agile Leader · Author
+            </span>
+          </div>
         </Link>
 
-        {/* Desktop */}
-        <div className="hidden md:flex items-center gap-8">
+        {/* Desktop Links */}
+        <div className="hidden lg:flex items-center gap-7">
           {navLinks.map((l) => (
             <Link
               key={l.href}
               to={l.href}
-              className={`text-sm font-medium transition-colors ${
-                isActive(l.href) ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+              className={`text-[13px] font-medium tracking-wide transition-colors relative py-1 ${
+                isActive(l.href)
+                  ? "text-foreground after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1.5px] after:bg-[hsl(40,54%,40%)]"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
               {l.label}
             </Link>
           ))}
 
-          {/* Projects dropdown */}
+          {/* Platforms & Works Dropdown */}
           <div className="relative" ref={dropdownRef}>
             <button
+              type="button"
               onClick={() => setProjectsOpen(!projectsOpen)}
-              className={`flex items-center gap-1 text-sm font-medium transition-colors ${
+              aria-expanded={projectsOpen}
+              className={`flex items-center gap-1 text-[13px] font-medium tracking-wide transition-colors py-1 ${
                 projectsActive ? "text-foreground" : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              Projects
-              <motion.span
-                animate={{ rotate: projectsOpen ? 180 : 0 }}
-                transition={{ duration: 0.2 }}
-              >
-                <ChevronDown size={14} />
-              </motion.span>
+              Platforms &amp; Works
+              <ChevronDown
+                size={14}
+                className={`transition-transform duration-200 ${projectsOpen ? "rotate-180" : ""}`}
+              />
             </button>
             <AnimatePresence>
               {projectsOpen && (
                 <motion.div
-                  initial={{ opacity: 0, y: -8 }}
+                  initial={{ opacity: 0, y: -6 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
+                  exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.15 }}
-                  className="absolute top-full right-0 mt-2 w-48 glass-card-strong border border-border/30 rounded-xl overflow-hidden"
+                  className="absolute top-full right-0 mt-3 w-72 bg-white border border-border shadow-[0_16px_48px_rgba(15,18,24,0.12)] rounded-xl overflow-hidden py-1.5"
                 >
-                  {projectsLinks.map((l) =>
+                  {projectLinks.map((l) =>
                     l.external ? (
                       <a
                         key={l.href}
@@ -96,21 +154,25 @@ const Navbar = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => setProjectsOpen(false)}
-                        className="flex items-center gap-2 px-4 py-3 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-background/50 transition-colors"
+                        className="flex items-start justify-between gap-3 px-4 py-3 hover:bg-muted/60 transition-colors"
                       >
-                        {l.label}
-                        <ExternalLink size={12} className="shrink-0" />
+                        <div>
+                          <span className="block text-sm font-medium text-foreground">{l.label}</span>
+                          <span className="block text-xs text-muted-foreground mt-0.5">{l.subtitle}</span>
+                        </div>
+                        <ExternalLink size={13} className="shrink-0 text-gold-dark mt-1" />
                       </a>
                     ) : (
                       <Link
                         key={l.href}
                         to={l.href}
                         onClick={() => setProjectsOpen(false)}
-                        className={`block px-4 py-3 text-sm font-medium transition-colors ${
-                          isActive(l.href) ? "text-foreground bg-background/50" : "text-muted-foreground hover:text-foreground hover:bg-background/50"
+                        className={`block px-4 py-3 transition-colors ${
+                          isActive(l.href) ? "bg-muted/80" : "hover:bg-muted/60"
                         }`}
                       >
-                        {l.label}
+                        <span className="block text-sm font-medium text-foreground">{l.label}</span>
+                        <span className="block text-xs text-muted-foreground mt-0.5">{l.subtitle}</span>
                       </Link>
                     )
                   )}
@@ -118,13 +180,23 @@ const Navbar = () => {
               )}
             </AnimatePresence>
           </div>
+
+          <Link
+            to="/contact"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[hsl(222,28%,8%)] text-[hsl(40,33%,97%)] text-xs font-medium uppercase tracking-[0.14em] hover:bg-[hsl(38,62%,32%)] transition-colors"
+          >
+            Invite / Inquire
+            <ArrowUpRight size={13} />
+          </Link>
         </div>
 
         {/* Mobile toggle */}
         <button
+          type="button"
           onClick={() => setOpen(!open)}
-          className="md:hidden text-foreground"
-          aria-label="Toggle menu"
+          className="lg:hidden text-foreground p-1"
+          aria-label="Toggle navigation menu"
+          aria-expanded={open}
         >
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
@@ -137,56 +209,65 @@ const Navbar = () => {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="md:hidden overflow-hidden glass-card-strong border-t border-border/30"
+            className="lg:hidden overflow-hidden bg-white border-t border-border"
           >
-            <div className="flex flex-col gap-4 px-6 py-6">
+            <div className="flex flex-col gap-3 px-6 py-6">
               {navLinks.map((l) => (
                 <Link
                   key={l.href}
                   to={l.href}
                   onClick={() => setOpen(false)}
-                  className={`text-sm font-medium transition-colors ${
-                    isActive(l.href) ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                  className={`text-sm font-medium py-1 transition-colors ${
+                    isActive(l.href) ? "text-foreground font-semibold" : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {l.label}
                 </Link>
               ))}
-              {/* Projects section in mobile */}
-              <div className="border-t border-border/30 pt-4">
-                <p className="text-[10px] uppercase tracking-wider text-muted-foreground/50 font-sans mb-3">Projects</p>
-                {projectsLinks.map((l) =>
-                  l.external ? (
-                    <a
-                      key={l.href}
-                      href={l.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => setOpen(false)}
-                      className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors mb-3"
-                    >
-                      {l.label}
-                      <ExternalLink size={12} />
-                    </a>
-                  ) : (
-                    <Link
-                      key={l.href}
-                      to={l.href}
-                      onClick={() => setOpen(false)}
-                      className={`block text-sm font-medium transition-colors mb-3 ${
-                        isActive(l.href) ? "text-foreground" : "text-muted-foreground hover:text-foreground"
-                      }`}
-                    >
-                      {l.label}
-                    </Link>
-                  )
-                )}
+
+              <div className="border-t border-border/70 pt-4 mt-1">
+                <p className="eyebrow mb-3">Platforms &amp; Works</p>
+                <div className="flex flex-col gap-3">
+                  {projectLinks.map((l) =>
+                    l.external ? (
+                      <a
+                        key={l.href}
+                        href={l.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setOpen(false)}
+                        className="flex items-center justify-between text-sm font-medium text-muted-foreground hover:text-foreground"
+                      >
+                        <span>{l.label}</span>
+                        <ExternalLink size={13} className="text-gold-dark" />
+                      </a>
+                    ) : (
+                      <Link
+                        key={l.href}
+                        to={l.href}
+                        onClick={() => setOpen(false)}
+                        className="text-sm font-medium text-muted-foreground hover:text-foreground"
+                      >
+                        {l.label}
+                      </Link>
+                    )
+                  )}
+                </div>
               </div>
+
+              <Link
+                to="/contact"
+                onClick={() => setOpen(false)}
+                className="mt-3 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-[hsl(222,28%,8%)] text-[hsl(40,33%,97%)] text-xs font-medium uppercase tracking-[0.14em]"
+              >
+                Invite to Speak or Train
+                <ArrowUpRight size={14} />
+              </Link>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.nav>
+    </nav>
   );
 };
 

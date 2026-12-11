@@ -1,55 +1,41 @@
-import { useState, useRef, useCallback, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, BookOpen, Music } from "lucide-react";
-import profileImg from "@/assets/syed-imon-rizvi.png";
+import { useState, useRef, useEffect, useCallback } from "react";
+import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import { ArrowRight, BookOpen, Volume2, VolumeX, Award } from "lucide-react";
+import profileImg from "@/assets/syed-imon-rizvi.jpg";
 
-function formatTime(s: number) {
-  if (!isFinite(s) || s < 0) return "0:00";
-  const m = Math.floor(s / 60);
-  const sec = Math.floor(s % 60);
-  return `${m}:${sec.toString().padStart(2, "0")}`;
-}
-
-const PROGRESS_RADIUS = 90;
-const PROGRESS_CIRCUMFERENCE = 2 * Math.PI * PROGRESS_RADIUS;
+const credentialsRibbon = [
+  "PMP®",
+  "PSM I & II",
+  "PAL I",
+  "MBA",
+  "PGD Public Administration",
+  "MA Islamic Studies & Arabic",
+];
 
 const HeroSection = () => {
-  const [entered, setEntered] = useState(false);
   const [playing, setPlaying] = useState(false);
-  const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(0);
-  const [loaded, setLoaded] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
-  const handleEnter = useCallback(() => {
-    if (audioRef.current) return;
-    setEntered(true);
+  const toggleAudio = useCallback(() => {
+    if (!audioRef.current) {
+      const audio = new Audio("/audio/soft-landing.mp3");
+      audio.volume = 0.18;
+      audio.addEventListener("ended", () => setPlaying(false));
+      audioRef.current = audio;
+    }
 
-    const audio = new Audio("/audio/soft-landing.mp3");
-    audio.volume = 0.15;
-    audioRef.current = audio;
+    if (playing) {
+      audioRef.current.pause();
+      setPlaying(false);
+    } else {
+      audioRef.current
+        .play()
+        .then(() => setPlaying(true))
+        .catch(() => setPlaying(false));
+    }
+  }, [playing]);
 
-    const onMeta = () => {
-      setDuration(audio.duration);
-      setLoaded(true);
-    };
-    const onTime = () => setCurrentTime(audio.currentTime);
-    const onEnd = () => setPlaying(false);
-
-    audio.addEventListener("loadedmetadata", onMeta);
-    audio.addEventListener("timeupdate", onTime);
-    audio.addEventListener("ended", onEnd);
-
-    audio.play().then(() => setPlaying(true)).catch(() => {});
-
-    return () => {
-      audio.removeEventListener("loadedmetadata", onMeta);
-      audio.removeEventListener("timeupdate", onTime);
-      audio.removeEventListener("ended", onEnd);
-    };
-  }, []);
-
-  // Cleanup on unmount
   useEffect(() => {
     return () => {
       audioRef.current?.pause();
@@ -57,210 +43,151 @@ const HeroSection = () => {
     };
   }, []);
 
-  const progressPct = duration > 0 ? (currentTime / duration) * 100 : 0;
-  const dashOffset = PROGRESS_CIRCUMFERENCE * (1 - progressPct / 100);
-
   return (
-    <>
-      {/* Entry overlay */}
-      <AnimatePresence>
-        {!entered && (
+    <section className="relative bg-background pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden border-b border-border/80">
+      {/* Subtle architectural grid lines */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.035]"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, #111318 1px, transparent 1px), linear-gradient(to bottom, #111318 1px, transparent 1px)",
+          backgroundSize: "72px 72px",
+        }}
+      />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          {/* Left Editorial Column */}
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            onClick={handleEnter}
-            className="fixed inset-0 z-50 flex flex-col items-center justify-center celestial-gradient cursor-pointer"
+            className="lg:col-span-7 space-y-7"
           >
-            <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ delay: 0.3, duration: 0.7 }}
-              className="text-center px-6"
-            >
-              <div className="w-28 h-28 mx-auto rounded-full overflow-hidden shadow-[0_0_50px_rgba(196,164,80,0.3)] border-2 border-white/40 mb-6">
-                <img
-                  src={profileImg}
-                  alt="Syed Imon Rizvi"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <h1 className="text-4xl md:text-6xl font-serif font-bold text-foreground mb-2">
-                Syed Imon Rizvi
-              </h1>
-              <p className="text-base text-muted-foreground font-sans max-w-md">
-                Creator of the Aligile Ethos — Enterprise Agile Coach, PMP, Author &amp; Poet
+            <div className="flex items-center gap-3">
+              <span className="h-px w-10 bg-[hsl(40,54%,40%)]" />
+              <p className="eyebrow">
+                Scholar · Enterprise Agile Leader · Author · Poet
               </p>
-            </motion.div>
-
-            <motion.p
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1.2, duration: 0.6 }}
-              className="absolute bottom-12 text-sm text-muted-foreground/60 font-sans tracking-wide flex items-center gap-2"
-            >
-              <Music size={14} className="text-gold-light" />
-              Tap anywhere to enter
-            </motion.p>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Hero content */}
-      <section className="relative min-h-screen flex items-center justify-center celestial-gradient overflow-hidden pt-20">
-        {/* Animated orbs */}
-        <motion.div
-          animate={{ y: [0, -30, 0], x: [0, 15, 0] }}
-          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-          className="orb w-72 h-72 bg-gold-light/20 top-20 -left-20"
-        />
-        <motion.div
-          animate={{ y: [0, 20, 0], x: [0, -20, 0] }}
-          transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-          className="orb w-96 h-96 bg-celestial-deep/30 bottom-10 -right-32"
-        />
-        <motion.div
-          animate={{ scale: [1, 1.2, 1] }}
-          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-          className="orb w-48 h-48 bg-gold/15 top-1/2 left-1/3"
-        />
-
-        <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
-          {/* Profile image with progress ring */}
-          <motion.div
-            initial={{ scale: 0.8, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 0.3 }}
-            className="mx-auto mb-8 relative inline-block"
-          >
-            <div className="w-40 h-40 md:w-52 md:h-52 mx-auto rounded-full overflow-hidden shadow-[0_0_60px_rgba(196,164,80,0.25)] border-4 border-white/60 animate-float relative z-10">
-              <img
-                src={profileImg}
-                alt="Syed Imon Rizvi"
-                className="w-full h-full object-cover object-center"
-              />
             </div>
 
-            {/* Circular progress ring */}
-            {entered && loaded && (
-              <svg
-                className="absolute inset-0 w-full h-full -rotate-90 pointer-events-none"
-                viewBox="0 0 200 200"
-                style={{ filter: "drop-shadow(0 0 6px rgba(196,164,80,0.3))" }}
-              >
-                <circle
-                  cx="100"
-                  cy="100"
-                  r={PROGRESS_RADIUS}
-                  fill="none"
-                  stroke="rgba(255,255,255,0.08)"
-                  strokeWidth="2.5"
-                />
-                <circle
-                  cx="100"
-                  cy="100"
-                  r={PROGRESS_RADIUS}
-                  fill="none"
-                  stroke="rgb(196,164,80)"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeDasharray={PROGRESS_CIRCUMFERENCE}
-                  strokeDashoffset={dashOffset}
-                  className="transition-all duration-300 ease-linear"
-                />
-              </svg>
-            )}
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-serif font-semibold tracking-tight text-foreground leading-[1.04]">
+              Syed Imon Rizvi
+            </h1>
 
-            {/* Timer text */}
-            {entered && loaded && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.5 }}
-                className="absolute -bottom-7 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap"
+            <p className="text-lg md:text-xl text-foreground/80 font-serif italic leading-relaxed max-w-2xl">
+              “Where classical Islamic scholarship, executive Agile mastery, and poetic craft converge in service of human excellence.”
+            </p>
+
+            <p className="text-base text-muted-foreground font-sans leading-relaxed max-w-2xl">
+              Religious scholar, internationally certified project &amp; Agile leader, keynote speaker, and author of more than fifty books and publications across Islamic thought, English poetry, and modern enterprise delivery—creator of{" "}
+              <a
+                href="https://sukhanstudio.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-foreground font-medium underline decoration-[hsl(40,54%,40%)]/60 underline-offset-4 hover:text-gold-dark transition-colors"
               >
-                <span className="text-xs font-mono tracking-wider text-gold drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)]">
-                  {formatTime(currentTime)} / {formatTime(duration)}
+                SukhanStudio.com
+              </a>{" "}
+              and the{" "}
+              <Link
+                to="/aligile"
+                className="text-foreground font-medium underline decoration-[hsl(40,54%,40%)]/60 underline-offset-4 hover:text-gold-dark transition-colors"
+              >
+                Aligile Ethos
+              </Link>
+              .
+            </p>
+
+            {/* Credentials Ribbon */}
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              {credentialsRibbon.map((cred) => (
+                <span
+                  key={cred}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-white border border-border text-xs font-medium text-foreground/85 font-sans tracking-wide"
+                >
+                  <Award size={12} className="text-gold-dark shrink-0" />
+                  {cred}
                 </span>
-              </motion.div>
-            )}
-
-            {/* Glow ring */}
-            <div className="absolute inset-0 w-40 h-40 md:w-52 md:h-52 mx-auto rounded-full border-2 border-gold-light/20 animate-glow-pulse" />
-          </motion.div>
-
-          {/* Headlines */}
-          <motion.h1
-            initial={{ y: 30, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.5 }}
-            className="text-5xl md:text-7xl lg:text-8xl font-serif font-bold tracking-tight text-foreground mb-4"
-          >
-            Syed Imon Rizvi
-          </motion.h1>
-
-          <motion.p
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.7 }}
-            className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 font-sans"
-          >
-            Bridging Technology, Art &amp; Spirituality — Agile Transformations, SAP &amp; Cloud, Poetry &amp; Liturgical Music
-          </motion.p>
-
-          {/* CTAs */}
-          <motion.div
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.9 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4"
-          >
-            <a
-              href="/about"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-full gold-gradient text-primary-foreground font-semibold text-sm shadow-[0_8px_30px_rgba(196,164,80,0.3)] hover:shadow-[0_12px_40px_rgba(196,164,80,0.45)] hover:scale-105 transition-all duration-300"
-            >
-              <Sparkles size={18} />
-              Explore My Consultancy
-            </a>
-            <a
-              href="/books"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-full glass-card font-semibold text-sm text-foreground hover:scale-105 transition-all duration-300"
-            >
-              <BookOpen size={18} />
-              View My Books
-            </a>
-          </motion.div>
-        </div>
-
-        {/* Now playing pill (bottom-left on hero) */}
-        {playing && (
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="absolute bottom-6 left-6 flex items-center gap-2.5 px-4 py-2 rounded-full glass-card shadow-lg"
-          >
-            <div className="flex items-end gap-[2px] h-3.5">
-              {[0, 1, 2].map((i) => (
-                <motion.span
-                  key={i}
-                  className="w-[2.5px] bg-gold-light rounded-full"
-                  animate={{ height: ["30%", "100%", "50%", "80%", "30%"] }}
-                  transition={{
-                    duration: 0.5 + i * 0.15,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                />
               ))}
             </div>
-            <span className="text-xs text-muted-foreground font-sans">
-              Soft Landing
-            </span>
+
+            {/* Primary CTAs */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-3">
+              <Link
+                to="/contact"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-md bg-[hsl(222,28%,8%)] text-[hsl(40,33%,97%)] text-xs font-semibold uppercase tracking-[0.16em] hover:bg-[hsl(38,62%,32%)] transition-colors shadow-sm"
+              >
+                Invite to Speak or Train
+                <ArrowRight size={15} />
+              </Link>
+              <Link
+                to="/books"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-md bg-white border border-border text-foreground text-xs font-semibold uppercase tracking-[0.16em] hover:border-[hsl(40,54%,40%)] hover:text-gold-dark transition-colors"
+              >
+                <BookOpen size={15} />
+                Explore Books &amp; Publications
+              </Link>
+            </div>
           </motion.div>
-        )}
-      </section>
-    </>
+
+          {/* Right Editorial Portrait Column */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.15 }}
+            className="lg:col-span-5"
+          >
+            <div className="relative max-w-md mx-auto">
+              {/* Architectural offset frame */}
+              <div
+                aria-hidden="true"
+                className="hidden sm:block absolute -top-4 -right-4 w-full h-full border border-[hsl(40,54%,40%)]/35 rounded-lg pointer-events-none"
+              />
+
+              <div className="relative bg-white border border-border rounded-lg overflow-hidden shadow-[0_20px_60px_rgba(15,18,24,0.10)]">
+                <div className="aspect-[4/5] overflow-hidden bg-[hsl(222,28%,8%)]">
+                  <img
+                    src={profileImg}
+                    alt="Syed Imon Rizvi — Scholar, Author, and Enterprise Agile Leader"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <div className="px-6 py-4 bg-white border-t border-border/80 flex items-center justify-between gap-4">
+                  <div>
+                    <p className="font-serif font-semibold text-base text-foreground leading-snug">
+                      Syed Imon Rizvi
+                    </p>
+                    <p className="text-xs text-muted-foreground font-sans">
+                      English · Urdu · Arabic · Persian
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={toggleAudio}
+                    aria-label={playing ? "Pause ambient composition" : "Play original ambient composition"}
+                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-border text-xs font-medium text-muted-foreground hover:text-foreground hover:border-[hsl(40,54%,40%)] transition-colors shrink-0"
+                  >
+                    {playing ? (
+                      <>
+                        <Volume2 size={14} className="text-gold-dark" />
+                        <span>Playing</span>
+                      </>
+                    ) : (
+                      <>
+                        <VolumeX size={14} />
+                        <span>Ambient</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
   );
 };
 

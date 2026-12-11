@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developers.cloudflare.com/workers/wrangler/config-schema.json",
+  "name": "syedimonrizvi",
+  "account_id": "8cf7af4a3c68401c50980a9b6a773eb0",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [
+    { "pattern": "syedimonrizvi.com", "custom_domain": true },
+    { "pattern": "www.syedimonrizvi.com", "custom_domain": true }
+  ]
+}

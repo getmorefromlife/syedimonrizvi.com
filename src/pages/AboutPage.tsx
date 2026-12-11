@@ -4,7 +4,7 @@ import ServicesSection from "@/components/ServicesSection";
 
 const AboutPage = () => {
   useEffect(() => {
-    document.title = "About — Syed Imon Rizvi | PMP, Agile Coach & SAP Consultant";
+    document.title = "About & Credentials — Syed Imon Rizvi | Scholar, PMP® & Agile Leader";
   }, []);
 
   return (

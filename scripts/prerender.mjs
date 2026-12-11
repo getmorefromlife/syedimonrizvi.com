@@ -80,21 +80,6 @@ async function prerenderRoute(page, route, originalHTML) {
   await page.goto(url, { waitUntil: "networkidle0", timeout: 20000 });
   await page.waitForSelector("#root", { timeout: 10000 });
 
-  // Dismiss entry overlay only on home page
-  if (route === "/") {
-    await page.mouse.click(640, 450);
-    await new Promise((r) => setTimeout(r, 1500));
-    try {
-      await page.waitForFunction(
-        () => document.body.innerText.includes("Syed Imon Rizvi"),
-        { timeout: 8000 }
-      );
-    } catch {
-      await page.mouse.click(640, 450);
-      await new Promise((r) => setTimeout(r, 2000));
-    }
-  }
-
   // Trigger lazy/framer-motion animations by scrolling
   await page.evaluate(async () => {
     const delay = (ms) => new Promise((r) => setTimeout(r, ms));
