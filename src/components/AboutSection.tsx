@@ -13,27 +13,34 @@ import {
 
 const academicDegrees = [
   {
-    title: "Master of Arts in Islamic Studies & Arabic",
+    title: "Master of Arts in Islamic Studies (English Program)",
     detail:
-      "Classical textual scholarship, Arabic philology, theology, and comparative religious thought.",
+      "Institute of Literature and Cultural Studies — Classical textual scholarship, Arabic philology, theology, and comparative religious thought.",
+  },
+  {
+    title: "Bachelor of Islamic Sciences (Qur’anic & Hadith Sciences)",
+    detail:
+      "IK Specialized University — Foundational training in Qur’anic exegesis, Hadith methodology, and classical Islamic jurisprudence.",
   },
   {
     title: "Master of Business Administration (MBA)",
     detail:
-      "Executive strategy, organizational leadership, and enterprise management.",
+      "Virtual University of Pakistan — Executive strategy, organizational leadership, and enterprise management.",
   },
   {
-    title: "Postgraduate Diploma in Public Administration",
+    title: "Postgraduate Diploma in Public Administration & B.Com",
     detail:
-      "Public sector governance, institutional policy, and administrative systems.",
+      "University of Karachi — Public sector governance, institutional policy, and commercial foundations.",
   },
 ];
 
 const certifications = [
-  { code: "PMP®", name: "Project Management Professional (PMI)" },
-  { code: "PSM I", name: "Professional Scrum Master I (Scrum.org)" },
-  { code: "PSM II", name: "Professional Scrum Master II (Scrum.org)" },
+  { code: "PMP®", name: "Project Management Professional (PMI · Active through 2029)" },
+  { code: "PSM I & II", name: "Professional Scrum Master I & II (Scrum.org)" },
   { code: "PAL I", name: "Professional Agile Leadership I (Scrum.org)" },
+  { code: "LFS118", name: "Ethical Principles for Conversational AI (Linux Foundation)" },
+  { code: "AWS", name: "Cloud Practitioner Essentials & Executive Cloud Security" },
+  { code: "SSYB", name: "Six Sigma Yellow Belt · Cisco Cybersecurity · Google Cloud Digital Leader" },
 ];
 
 const ventures = [
@@ -43,6 +50,13 @@ const ventures = [
     description:
       "Premier Urdu poetry scansion (arooz), rhyming finder, and structured poetry learning platform.",
     href: "https://sukhanstudio.com",
+  },
+  {
+    name: "Syedello.com",
+    role: "Creator & Open-Source Author",
+    description:
+      "Free, local-first Project Management command center with Kanban, Scrum sprints, Gantt charts, and RAID logs.",
+    href: "https://syedello.com",
   },
   {
     name: "SpecGlow SDD Studio",
@@ -71,13 +85,6 @@ const ventures = [
     description:
       "38+ religious, ethical, social & poetry booklets in 5 languages—hosted directly on syedimonrizvi.com.",
     href: "/books",
-  },
-  {
-    name: "Gumroad Digital Store",
-    role: "Author & Publisher",
-    description:
-      "Direct digital editions of books, essays, poetry, and playbooks available worldwide.",
-    href: "https://syedimon.gumroad.com/",
   },
 ];
 
@@ -184,40 +191,61 @@ const AboutSection = () => {
           {/* Certifications & Languages */}
           <div className="lg:col-span-5 flex flex-col gap-6">
             <div className="editorial-card p-8 flex-1">
-              <div className="flex items-center gap-3 pb-4 mb-5 border-b border-border/70">
-                <Award size={20} className="text-gold-dark" />
-                <h2 className="font-serif text-2xl font-semibold text-foreground">
-                  Global Certifications
-                </h2>
+              <div className="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-border/70">
+                <div className="flex items-center gap-3">
+                  <Award size={20} className="text-gold-dark" />
+                  <h2 className="font-serif text-2xl font-semibold text-foreground">
+                    Global Certifications
+                  </h2>
+                </div>
+                <a
+                  href="https://www.credly.com/users/syed-imon-rizvi"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-dark hover:underline shrink-0"
+                >
+                  Verify on Credly
+                  <ExternalLink size={11} />
+                </a>
               </div>
-              <ul className="space-y-3.5">
+              <ul className="space-y-3">
                 {certifications.map((c) => (
                   <li
                     key={c.code}
                     className="flex items-baseline justify-between gap-4 border-b border-border/40 pb-2.5 last:border-0 last:pb-0"
                   >
-                    <span className="font-serif font-bold text-lg text-gold-dark shrink-0">
+                    <span className="font-serif font-bold text-base text-gold-dark shrink-0">
                       {c.code}
                     </span>
-                    <span className="text-sm text-muted-foreground font-sans text-right">
+                    <span className="text-xs sm:text-sm text-muted-foreground font-sans text-right">
                       {c.name}
                     </span>
                   </li>
                 ))}
               </ul>
+              <p className="mt-4 pt-3 border-t border-border/60 text-xs text-muted-foreground font-sans">
+                Plus <strong className="text-foreground">340+ Executive Education Modules</strong> across AI Governance, Cloud, DevOps &amp; GDPR (AWS, Google, Linux Foundation, PMI).
+              </p>
             </div>
 
-            <div className="obsidian-band rounded-xl p-7 border border-white/10">
-              <div className="flex items-center gap-2.5 mb-2">
-                <Globe2 size={17} className="text-[hsl(42,56%,62%)]" />
-                <p className="eyebrow-light">Linguistic Fluency</p>
+            <div className="obsidian-band rounded-xl p-7 border border-white/10 space-y-4">
+              <div>
+                <div className="flex items-center gap-2.5 mb-1.5">
+                  <Globe2 size={17} className="text-[hsl(42,56%,62%)]" />
+                  <p className="eyebrow-light">Linguistic Fluency</p>
+                </div>
+                <p className="font-serif text-xl text-white font-medium">
+                  English · Urdu · Persian · Arabic · German (Elem.)
+                </p>
               </div>
-              <p className="font-serif text-2xl text-white font-medium">
-                English · Urdu · Arabic · Persian
-              </p>
-              <p className="text-xs text-white/65 font-sans mt-1.5">
-                Delivering scholarship, poetry, and international training across cultures and languages.
-              </p>
+              <div className="h-px bg-white/10" />
+              <div>
+                <p className="eyebrow-light mb-1">European &amp; German Mobility</p>
+                <p className="text-xs text-white/80 font-sans leading-relaxed">
+                  <strong className="text-white">Official German ZAB Statement of Comparability</strong> issued (HEC &amp; MOFA attested). Immediately eligible for{" "}
+                  <strong className="text-[hsl(42,56%,65%)]">EU Blue Card (§ 18g)</strong> &amp; § 81a Fast-Track Visa for German &amp; European engagements.
+                </p>
+              </div>
             </div>
           </div>
         </div>

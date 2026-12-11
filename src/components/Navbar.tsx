@@ -37,6 +37,12 @@ const projectLinks: ProjectLink[] = [
     external: true,
   },
   {
+    label: "Syedello.com",
+    subtitle: "Open-source Agile & PM command center",
+    href: "https://syedello.com",
+    external: true,
+  },
+  {
     label: "Mercer & Mills",
     subtitle: "Independent publishing & author studio",
     href: "https://mercerandmills.com",

@@ -8,10 +8,12 @@ interface Endorsement {
   id: string;
   category: Exclude<EndorsementCategory, "all">;
   quote: string;
+  fullQuote?: string;
   author: string;
   role: string;
   source: string;
   featured?: boolean;
+  rtl?: boolean;
 }
 
 const endorsements: Endorsement[] = [
@@ -21,7 +23,7 @@ const endorsements: Endorsement[] = [
     quote: "Thanks for sending. It’s very powerful and moving. If only…",
     author: "Prof. Noam Chomsky",
     role: "Institute Professor Emeritus, MIT (USA)",
-    source: "On the poem “War” · Outspoken (ISBN 978-9-69944-200-1)",
+    source: "On the poem “War” · Outspoken",
     featured: true,
   },
   {
@@ -34,21 +36,27 @@ const endorsements: Endorsement[] = [
     featured: true,
   },
   {
-    id: "wolf",
-    category: "intellectuals",
-    quote: "Thanks for sharing this… I can make out that it comes from your heart.",
-    author: "Prof. Richard Wolf",
-    role: "Professor of Music & South Asian Studies, Harvard University",
-    source: "On the poem “War” · Outspoken",
+    id: "huma-jafri",
+    category: "scholarship",
+    rtl: true,
+    quote:
+      "مولانا آئمن رضویؔ کی تصانیف میں سادگی و گہرائی، دینی معرفت و عصری شعور، مشکل موضوعات کا باصلاحیت انتخاب اور ادبی لطافت یکجا ہیں؛ یہی امتیازی خصوصیات اُن کی تحریروں کو عام دینی لٹریچر سے ممتاز کرتی ہیں۔ اللہ انہیں مزید زورِ قلم عطا فرمائے۔",
+    fullQuote:
+      "مولانا آئمن رضویؔ کی تحریروں میں روایتی دینی دانش اور عصرِ حاضر کے تقاضوں کے درمیان نمایاں ہم آہنگی موجود ہے۔ وہ قرآن و حدیث کی تعلیمات کو موجودہ دور کے فکری، سماجی اور روحانی مسائل سے جوڑتے ہیں، جس سے اُن کی گہری فکری بصیرت، سماجی شعور اور دینی معرفت ظاہر ہوتی ہے۔ اُن کا اسلوب سادہ، سلیس، رواں اور اثر انگیز ہے؛ مشکل سے مشکل موضوع بھی اُن کے قلم میں آسانی سے سمجھ میں آنے والا اور دلنشین بن جاتا ہے۔\n\nاُن کی سب سے نمایاں خصوصیت اچھوتے اور مشکل موضوعات کا انتخاب ہے۔ وہ عام قلم والوں کی طرح سطحی یا روایتی باتوں پر نہیں رُکتے، بلکہ پیچیدہ فکری و سماجی چیلنجز کو موضوع بناتے ہیں اور روایتی موضوعات کو بھی نیا زاویہ دے کر پیش کرتے ہیں۔ اُن کا ہنر یہ ہے کہ گہرائی اور معنویت کو اختصار و سادگی کے ساتھ بیان کرتے ہیں، جس سے قاری سطحی وعظ سے آگے بڑھ کر غور و فکر کی دعوت پاتا ہے۔\n\nادبی اعتبار سے بھی اُن کی تحریروں میں روانی، شیرینی، خوبصورت الفاظ اور جملوں کی موسیقیت موجود ہے، جو قاری کو روحانی سکون کے ساتھ ادبی لطافت بھی عطا کرتی ہے۔ اِس طرح اُن کی تصانیف نہ صرف دینی مسائل کے حل اور اخلاقی تربیت کا ذریعہ ہیں، بلکہ اردو ادب کا ایک قیمتی سرمایہ بھی ہیں اور علمی و ادبی حلقوں میں ایک منفرد مقام رکھتی ہیں۔\n\nمولانا آئمن رضویؔ کی تصانیف میں سادگی و گہرائی، دینی معرفت و عصری شعور، مشکل موضوعات کا باصلاحیت انتخاب اور ادبی لطافت یکجا ہیں؛ یہی امتیازی خصوصیات اُن کی تحریروں کو عام دینی لٹریچر سے ممتاز کرتی ہیں۔ اللہ انہیں مزید زورِ قلم عطا فرمائے۔",
+    author: "سیدہ ھما جعفری",
+    role: "اردو مترجم اور ایڈیٹر، آستان قدس رضوی — مشہد، ایران",
+    source: "علمی و ادبی تبصرہ · آستان قدس رضوی، مشہد",
+    featured: true,
   },
   {
-    id: "akhtar-naqvi",
-    category: "intellectuals",
+    id: "rizwan-naqvi",
+    category: "scholarship",
     quote:
-      "This piece of art shows his great passion in reflecting human sensitivity, human rights, balance of force, and other difficult issues faced by many nations today… It also offers peaceful ideas to ease the suffering of mankind in this age.",
-    author: "Akhtar Naqvi, M.D.",
-    role: "Physician & Psychiatrist · Maryland, USA",
-    source: "Published Praise · Outspoken",
+      "A talented writer, a beautiful poet, a soulful soz khawn, and a dedicated social worker—you are truly a multi-talented personality. Your dedication, creativity, and social activities are truly inspiring and encourage others to make a positive difference in society. Your versatility and commitment make you stand out.",
+    author: "Maulana Syed Rizwan Naqvi",
+    role: "Publications & Media Coordinator · Lahore",
+    source: "Scholarly Review",
+    featured: true,
   },
   {
     id: "javier",
@@ -68,6 +76,24 @@ const endorsements: Endorsement[] = [
     author: "M Nouman Siddique",
     role: "Program Manager & Agile Delivery Lead (Direct Manager)",
     source: "LinkedIn Recommendation",
+    featured: true,
+  },
+  {
+    id: "wolf",
+    category: "intellectuals",
+    quote: "Thanks for sharing this… I can make out that it comes from your heart.",
+    author: "Prof. Richard Wolf",
+    role: "Professor of Music & South Asian Studies, Harvard University",
+    source: "On the poem “War” · Outspoken",
+  },
+  {
+    id: "akhtar-naqvi",
+    category: "intellectuals",
+    quote:
+      "This piece of art shows his great passion in reflecting human sensitivity, human rights, balance of force, and other difficult issues faced by many nations today… It also offers peaceful ideas to ease the suffering of mankind in this age.",
+    author: "Akhtar Naqvi, M.D.",
+    role: "Physician & Psychiatrist · Maryland, USA",
+    source: "Published Praise · Outspoken",
   },
   {
     id: "ilyas",
@@ -113,31 +139,35 @@ const endorsements: Endorsement[] = [
     author: "Syed Naqvi, M.D.",
     role: "District of Columbia Government, USA",
     source: "LinkedIn Recommendation",
-    featured: true,
   },
 ];
 
 const stages = [
   { label: "Harvard University", detail: "Live Performance · Paine Music Hall (2004)" },
   { label: "Voice of America Radio", detail: "Live Broadcasts · Washington, D.C. (2000 & 2001)" },
-  { label: "MIT & UChicago", detail: "Literary Praise · Prof. Chomsky & Prof. Mearsheimer" },
+  { label: "Astan Quds Razavi & MIT", detail: "Endorsed by Scholars in Mashhad, MIT & UChicago" },
   { label: "25 LinkedIn Endorsements", detail: "Direct Managers, PhDs & Global Tech Leaders" },
 ];
 
 const tabs: { id: EndorsementCategory; label: string }[] = [
   { id: "all", label: "Featured Praise" },
+  { id: "scholarship", label: "Scholars & Character" },
   { id: "intellectuals", label: "Global Intellectuals & Poetry" },
   { id: "leadership", label: "Enterprise & Agile Leadership" },
-  { id: "scholarship", label: "Scholarship & Character" },
 ];
 
 const EndorsementsSection = () => {
   const [activeTab, setActiveTab] = useState<EndorsementCategory>("all");
+  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
 
   const visible =
     activeTab === "all"
-      ? endorsements.slice(0, 6)
+      ? endorsements.filter((e) => e.featured)
       : endorsements.filter((e) => e.category === activeTab);
+
+  const toggleExpand = (id: string) => {
+    setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
   return (
     <section
@@ -204,34 +234,88 @@ const EndorsementsSection = () => {
 
         {/* Endorsement Cards Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {visible.map((item, idx) => (
-            <motion.blockquote
-              key={item.id}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: idx * 0.05 }}
-              className="editorial-card p-7 flex flex-col justify-between gap-6"
-            >
-              <div className="space-y-4">
-                <Quote size={20} className="text-gold-dark/60" />
-                <p className="font-serif italic text-lg text-foreground/90 leading-relaxed">
-                  “{item.quote}”
-                </p>
-              </div>
-              <footer className="pt-4 border-t border-border/60">
-                <p className="font-serif font-semibold text-base text-foreground">
-                  {item.author}
-                </p>
-                <p className="text-xs text-muted-foreground font-sans mt-0.5">
-                  {item.role}
-                </p>
-                <p className="text-[10px] uppercase tracking-[0.15em] text-gold-dark font-semibold font-sans mt-2">
-                  {item.source}
-                </p>
-              </footer>
-            </motion.blockquote>
-          ))}
+          {visible.map((item, idx) => {
+            const isExpanded = Boolean(expandedIds[item.id]);
+            const displayedText =
+              isExpanded && item.fullQuote ? item.fullQuote : item.quote;
+
+            return (
+              <motion.blockquote
+                key={item.id}
+                dir={item.rtl ? "rtl" : "ltr"}
+                lang={item.rtl ? "ur" : "en"}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: idx * 0.05 }}
+                className={`editorial-card p-7 flex flex-col justify-between gap-6 ${
+                  item.rtl ? "text-right" : "text-left"
+                }`}
+              >
+                <div className="space-y-4">
+                  <Quote
+                    size={20}
+                    className={`text-gold-dark/60 ${item.rtl ? "scale-x-[-1]" : ""}`}
+                  />
+                  <p
+                    className={
+                      item.rtl
+                        ? "font-urdu text-base text-foreground/95 whitespace-pre-line"
+                        : "font-serif italic text-lg text-foreground/90 leading-relaxed whitespace-pre-line"
+                    }
+                  >
+                    {item.rtl ? `«${displayedText}»` : `“${displayedText}”`}
+                  </p>
+                  {item.fullQuote && (
+                    <button
+                      type="button"
+                      onClick={() => toggleExpand(item.id)}
+                      className={`text-xs font-semibold text-gold-dark hover:underline ${
+                        item.rtl ? "font-urdu text-sm" : "uppercase tracking-[0.12em] font-sans"
+                      }`}
+                    >
+                      {item.rtl
+                        ? isExpanded
+                          ? "مختصر دیکھیں"
+                          : "مکمل تبصرہ پڑھیں"
+                        : isExpanded
+                        ? "Show Less"
+                        : "Read Full Review"}
+                    </button>
+                  )}
+                </div>
+                <footer className="pt-4 border-t border-border/60">
+                  <p
+                    className={
+                      item.rtl
+                        ? "font-urdu font-semibold text-lg text-foreground"
+                        : "font-serif font-semibold text-base text-foreground"
+                    }
+                  >
+                    {item.author}
+                  </p>
+                  <p
+                    className={
+                      item.rtl
+                        ? "font-urdu text-xs text-muted-foreground mt-0.5"
+                        : "text-xs text-muted-foreground font-sans mt-0.5"
+                    }
+                  >
+                    {item.role}
+                  </p>
+                  <p
+                    className={
+                      item.rtl
+                        ? "font-urdu text-xs text-gold-dark font-semibold mt-2"
+                        : "text-[10px] uppercase tracking-[0.15em] text-gold-dark font-semibold font-sans mt-2"
+                    }
+                  >
+                    {item.source}
+                  </p>
+                </footer>
+              </motion.blockquote>
+            );
+          })}
         </div>
       </div>
     </section>

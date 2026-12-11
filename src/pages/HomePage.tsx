@@ -252,7 +252,7 @@ const HomePage = () => {
           </div>
 
           {/* Secondary Platform Cards */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             <a
               href="https://specglow-sdd-studio.vercel.app/"
               target="_blank"
@@ -274,18 +274,38 @@ const HomePage = () => {
             </a>
 
             <a
+              href="https://syedello.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="editorial-card-hover p-7 flex flex-col justify-between group"
+            >
+              <div>
+                <p className="eyebrow mb-2">Open-Source Software</p>
+                <h3 className="font-serif text-2xl font-semibold text-foreground mb-2 group-hover:text-gold-dark transition-colors">
+                  Syedello.com
+                </h3>
+                <p className="text-sm text-muted-foreground font-sans leading-relaxed">
+                  A free, local-first Project Management command center featuring Kanban, Scrum sprints, Gantt charts, RAID logs, and stakeholder registers.
+                </p>
+              </div>
+              <span className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-gold-dark">
+                Launch Syedello <ExternalLink size={12} />
+              </span>
+            </a>
+
+            <a
               href="https://mercerandmills.com"
               target="_blank"
               rel="noopener noreferrer"
               className="editorial-card-hover p-7 flex flex-col justify-between group"
             >
               <div>
-                <p className="eyebrow mb-2">Publishing Studio</p>
+                <p className="eyebrow mb-2">Knowledge Operations</p>
                 <h3 className="font-serif text-2xl font-semibold text-foreground mb-2 group-hover:text-gold-dark transition-colors">
                   Mercer &amp; Mills
                 </h3>
                 <p className="text-sm text-muted-foreground font-sans leading-relaxed">
-                  Independent publishing house and advisory studio helping authors, thinkers, and scholars publish world-class books.
+                  Turnkey client academies, software delivery consulting, and registered commercial settlement entity (FBR NTN 6622762).
                 </p>
               </div>
               <span className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-gold-dark">
@@ -330,6 +350,24 @@ const HomePage = () => {
                 Visit Gumroad Store <ExternalLink size={12} />
               </span>
             </a>
+
+            <Link
+              to="/tools"
+              className="editorial-card-hover p-7 flex flex-col justify-between group"
+            >
+              <div>
+                <p className="eyebrow mb-2">Open Enterprise Suite</p>
+                <h3 className="font-serif text-2xl font-semibold text-foreground mb-2 group-hover:text-gold-dark transition-colors">
+                  28 Agile &amp; PMP® Tools
+                </h3>
+                <p className="text-sm text-muted-foreground font-sans leading-relaxed">
+                  Free privacy-first calculators, governance checklists, and delivery frameworks for Scrum Masters and Project Managers.
+                </p>
+              </div>
+              <span className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-gold-dark">
+                Open Toolbox <ArrowRight size={12} />
+              </span>
+            </Link>
           </div>
         </div>
       </section>

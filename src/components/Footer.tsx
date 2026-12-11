@@ -80,6 +80,17 @@ const Footer = () => {
               </li>
               <li>
                 <a
+                  href="https://syedello.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 hover:text-[hsl(42,56%,62%)] transition-colors"
+                >
+                  Syedello.com — Open-Source PM Command Center
+                  <ExternalLink size={12} />
+                </a>
+              </li>
+              <li>
+                <a
                   href="https://mercerandmills.com"
                   target="_blank"
                   rel="noopener noreferrer"
