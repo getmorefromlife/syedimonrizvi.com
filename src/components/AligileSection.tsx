@@ -239,6 +239,13 @@ const AligileSection = () => {
               </button>
             )}
             <Link
+              to="/tools/aligile-maturity"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-md bg-white/10 border border-[hsl(42,56%,60%)]/50 text-white text-xs font-semibold uppercase tracking-[0.16em] hover:bg-[hsl(42,56%,60%)] hover:text-[hsl(222,28%,8%)] transition-colors"
+            >
+              Take 2-Min Maturity Assessment
+              <ArrowRight size={14} />
+            </Link>
+            <Link
               to="/contact"
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-md border border-white/25 text-white text-xs font-semibold uppercase tracking-[0.16em] hover:border-[hsl(42,56%,60%)] transition-colors"
             >

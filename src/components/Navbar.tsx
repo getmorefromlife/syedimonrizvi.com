@@ -20,7 +20,6 @@ const navLinks: NavItem[] = [
   { label: "About & Credentials", href: "/about" },
   { label: "Books", href: "/books" },
   { label: "Aligile", href: "/aligile" },
-  { label: "Agile Tools", href: "/tools" },
 ];
 
 const projectLinks: ProjectLink[] = [
@@ -41,6 +40,11 @@ const projectLinks: ProjectLink[] = [
     subtitle: "Open-source Agile & PM command center",
     href: "https://syedello.com",
     external: true,
+  },
+  {
+    label: "32 Agile & PMP® Tools",
+    subtitle: "Aligile diagnostic, EVM, RAID & calculators",
+    href: "/tools",
   },
   {
     label: "Mercer & Mills",

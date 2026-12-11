@@ -43,6 +43,10 @@ const ROUTES = [
   "/tools/roadmap-timeline",
   "/tools/dora-metrics",
   "/tools/communication-plan",
+  "/tools/aligile-maturity",
+  "/tools/evm-calculator",
+  "/tools/raid-matrix",
+  "/tools/moscow",
 ];
 
 const MIME = {

@@ -41,6 +41,10 @@ import PersonaGeneratorPage from "./pages/PersonaGeneratorPage";
 import RoadmapTimelinePage from "./pages/RoadmapTimelinePage";
 import DORAMetricsPage from "./pages/DORAMetricsPage";
 import CommunicationPlanPage from "./pages/CommunicationPlanPage";
+import AligileMaturityAssessment from "./tools/AligileMaturityAssessment";
+import EVMCalculator from "./tools/EVMCalculator";
+import RiskMatrixRAID from "./tools/RiskMatrixRAID";
+import MoSCoWPrioritizer from "./tools/MoSCoWPrioritizer";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -88,6 +92,10 @@ const App = () => (
           <Route path="/tools/roadmap-timeline" element={<RoadmapTimelinePage />} />
           <Route path="/tools/dora-metrics" element={<DORAMetricsPage />} />
           <Route path="/tools/communication-plan" element={<CommunicationPlanPage />} />
+          <Route path="/tools/aligile-maturity" element={<><Navbar /><AligileMaturityAssessment /><Footer /></>} />
+          <Route path="/tools/evm-calculator" element={<><Navbar /><EVMCalculator /><Footer /></>} />
+          <Route path="/tools/raid-matrix" element={<><Navbar /><RiskMatrixRAID /><Footer /></>} />
+          <Route path="/tools/moscow" element={<><Navbar /><MoSCoWPrioritizer /><Footer /></>} />
           <Route path="*" element={<><Navbar /><NotFound /><Footer /></>} />
         </Routes>
       </BrowserRouter>

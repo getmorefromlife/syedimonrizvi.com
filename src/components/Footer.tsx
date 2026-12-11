@@ -47,7 +47,7 @@ const Footer = () => {
               <li><Link to="/about" className="hover:text-white transition-colors">About &amp; Credentials</Link></li>
               <li><Link to="/books" className="hover:text-white transition-colors">Books &amp; Publications</Link></li>
               <li><Link to="/aligile" className="hover:text-white transition-colors">The Aligile Ethos</Link></li>
-              <li><Link to="/tools" className="hover:text-white transition-colors">28 Agile &amp; PMP® Tools</Link></li>
+              <li><Link to="/tools" className="hover:text-white transition-colors">32 Agile &amp; PMP® Tools</Link></li>
               <li><Link to="/contact" className="hover:text-white transition-colors">Speaking &amp; Inquiries</Link></li>
             </ul>
           </div>

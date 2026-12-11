@@ -18,6 +18,9 @@ import {
   ShieldCheck,
   BookOpen,
   Bug,
+  Calculator,
+  ShieldAlert,
+  Sparkles,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
@@ -52,6 +55,10 @@ const PHASE_NAMES: Record<Phase, string> = {
 };
 
 const tools: ToolEntry[] = [
+  { title: "Aligile Maturity Assessment", desc: "Score your team across all 6 Aligile Pillars (L1–L4) with a live Radar Chart and 90-day rollout gaps.", icon: Sparkles, href: "/tools/aligile-maturity", methodology: ["agile", "scrum"], phase: ["initiation", "monitoring", "review-close"] },
+  { title: "PMP® Earned Value (EVM) Calculator", desc: "Calculate CPI, SPI, CV, SV, EAC, ETC, VAC, and TCPI with instant budget and schedule health alerts.", icon: Calculator, href: "/tools/evm-calculator", methodology: ["pmp"], phase: ["monitoring"] },
+  { title: "RAID Log & 5×5 Risk Matrix", desc: "Track Risks, Assumptions, Issues & Dependencies on a live 5×5 heatmap with 1-click CSV export.", icon: ShieldAlert, href: "/tools/raid-matrix", methodology: ["pmp", "agile"], phase: ["initiation", "planning", "monitoring"] },
+  { title: "MoSCoW Prioritization Board", desc: "Prioritize scope into Must / Should / Could / Won't Have with the DSDM 60% Must-Have guardrail.", icon: CheckSquare, href: "/tools/moscow", methodology: ["pmp", "agile"], phase: ["planning"] },
   { title: "Velocity Calculator", desc: "Track sprint velocity, compute averages, and forecast backlog completion.", icon: TrendingUp, href: "/tools/velocity", methodology: ["agile", "scrum"], phase: ["monitoring"] },
   { title: "Burndown Chart", desc: "Generate ideal vs. actual burndown charts and export as PNG for standups.", icon: LineChart, href: "/tools/burndown", methodology: ["agile", "scrum"], phase: ["execution", "monitoring"] },
   { title: "Sprint Capacity", desc: "Calculate team capacity with per-member PTO, meetings, and focus factor.", icon: Users, href: "/tools/capacity", methodology: ["agile", "scrum"], phase: ["planning"] },
@@ -91,7 +98,7 @@ const ToolsIndex = () => {
   const [query, setQuery] = useState<string>("");
 
   useEffect(() => {
-    document.title = "28 Free Agile & PMP® Tools — Syed Imon Rizvi";
+    document.title = "32 Free Agile & PMP® Tools — Syed Imon Rizvi";
   }, []);
 
   const filtered = useMemo(() => {
@@ -118,7 +125,7 @@ const ToolsIndex = () => {
           >
             <p className="eyebrow mb-3">Open Enterprise Suite · Zero Sign-Ups</p>
             <h1 className="text-4xl md:text-6xl font-serif font-semibold text-foreground leading-tight">
-              28 Agile &amp; PMP® Practitioner Tools
+              32 Agile &amp; PMP® Practitioner Tools
             </h1>
             <p className="mt-4 text-base text-muted-foreground font-sans leading-relaxed">
               Privacy-first, browser-based calculators, governance logs, and delivery frameworks built for Scrum Masters, Project Managers, and Enterprise Agile Leaders.
@@ -137,7 +144,7 @@ const ToolsIndex = () => {
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search 28 tools (e.g., DORA, RACI, Velocity, DoD)..."
+                  placeholder="Search 32 tools (e.g., Aligile, EVM, RAID, MoSCoW, DORA)..."
                   aria-label="Search Agile tools"
                   className="w-full pl-10 pr-4 py-2.5 rounded-md bg-background border border-border text-sm text-foreground placeholder:text-muted-foreground font-sans focus:outline-none focus:ring-2 focus:ring-[hsl(40,54%,40%)]/40"
                 />

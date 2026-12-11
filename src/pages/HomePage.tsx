@@ -18,7 +18,7 @@ import EndorsementsSection from "@/components/EndorsementsSection";
 const authorityMetrics = [
   { value: "40+", label: "Religious Publications & Booklets" },
   { value: "5", label: "English Poetry Collections" },
-  { value: "28", label: "Open Enterprise Agile Tools" },
+  { value: "32", label: "Open Agile & PMP® Tools" },
   { value: "4", label: "Languages — EN · UR · AR · FA" },
 ];
 
@@ -358,7 +358,7 @@ const HomePage = () => {
               <div>
                 <p className="eyebrow mb-2">Open Enterprise Suite</p>
                 <h3 className="font-serif text-2xl font-semibold text-foreground mb-2 group-hover:text-gold-dark transition-colors">
-                  28 Agile &amp; PMP® Tools
+                  32 Agile &amp; PMP® Tools
                 </h3>
                 <p className="text-sm text-muted-foreground font-sans leading-relaxed">
                   Free privacy-first calculators, governance checklists, and delivery frameworks for Scrum Masters and Project Managers.

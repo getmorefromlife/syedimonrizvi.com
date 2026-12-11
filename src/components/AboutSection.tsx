@@ -9,6 +9,7 @@ import {
   Copy,
   Check,
   Mic,
+  Printer,
 } from "lucide-react";
 
 const academicDegrees = [
@@ -302,6 +303,14 @@ const AboutSection = () => {
                 </h2>
               </div>
             </div>
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-[hsl(42,56%,60%)] text-[hsl(222,28%,8%)] text-xs font-bold uppercase tracking-[0.14em] hover:bg-[hsl(42,60%,68%)] transition-colors print:hidden"
+            >
+              <Printer size={14} />
+              Print / Save Speaker Dossier (PDF)
+            </button>
           </div>
 
           <div className="grid lg:grid-cols-2 gap-6">
