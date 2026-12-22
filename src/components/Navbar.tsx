@@ -42,9 +42,14 @@ const projectLinks: ProjectLink[] = [
     external: true,
   },
   {
-    label: "32 Agile & PMP® Tools",
+    label: "34 Agile & PMP® Tools",
     subtitle: "Aligile diagnostic, EVM, RAID & calculators",
     href: "/tools",
+  },
+  {
+    label: "Free ATS Resume Studio",
+    subtitle: "AI importer, local folder vault & Gmail cover letter",
+    href: "/tools/resume-studio",
   },
   {
     label: "Mercer & Mills",

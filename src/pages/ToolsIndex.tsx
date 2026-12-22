@@ -55,6 +55,8 @@ const PHASE_NAMES: Record<Phase, string> = {
 };
 
 const tools: ToolEntry[] = [
+  { title: "Free ATS Resume Studio & Vault", desc: "Build ATS-approved resumes, import Word/PDF/Text via AI template, manage local folders, download A4/Letter PDF & auto-draft Gmail cover letters.", icon: BookOpen, href: "/tools/resume-studio", methodology: ["pmp", "agile"], phase: ["initiation", "planning"] },
+  { title: "Resume vs. Job Match Checker", desc: "Compare your resume against any job description locally to get an instant % keyword match score and missing-skills list.", icon: Target, href: "/tools/resume-match", methodology: ["pmp", "agile"], phase: ["planning"] },
   { title: "Aligile Maturity Assessment", desc: "Score your team across all 6 Aligile Pillars (L1–L4) with a live Radar Chart and 90-day rollout gaps.", icon: Sparkles, href: "/tools/aligile-maturity", methodology: ["agile", "scrum"], phase: ["initiation", "monitoring", "review-close"] },
   { title: "PMP® Earned Value (EVM) Calculator", desc: "Calculate CPI, SPI, CV, SV, EAC, ETC, VAC, and TCPI with instant budget and schedule health alerts.", icon: Calculator, href: "/tools/evm-calculator", methodology: ["pmp"], phase: ["monitoring"] },
   { title: "RAID Log & 5×5 Risk Matrix", desc: "Track Risks, Assumptions, Issues & Dependencies on a live 5×5 heatmap with 1-click CSV export.", icon: ShieldAlert, href: "/tools/raid-matrix", methodology: ["pmp", "agile"], phase: ["initiation", "planning", "monitoring"] },
