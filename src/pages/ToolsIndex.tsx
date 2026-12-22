@@ -36,6 +36,7 @@ interface ToolEntry {
   href: string;
   methodology: Methodology[];
   phase: Phase[];
+  native?: boolean;
 }
 
 const METHODOLOGY_NAMES: Record<Methodology, string> = {
@@ -55,7 +56,7 @@ const PHASE_NAMES: Record<Phase, string> = {
 };
 
 const tools: ToolEntry[] = [
-  { title: "Free ATS Resume Studio & Vault", desc: "Build ATS-approved resumes, import Word/PDF/Text via AI template, manage local folders, download A4/Letter PDF & auto-draft Gmail cover letters.", icon: BookOpen, href: "/tools/resume-studio", methodology: ["pmp", "agile"], phase: ["initiation", "planning"] },
+  { title: "Ruvi — PM, Agile & Delivery CV Studio", desc: "Free ATS-tested CV builder curated for Project Managers, Agile Coaches, Scrum Masters, Delivery/Service Managers & SAP roles — real PDF & DOCX.", icon: BookOpen, href: "/ruvi", methodology: ["pmp", "agile"], phase: ["initiation", "planning"], native: true },
   { title: "Resume vs. Job Match Checker", desc: "Compare your resume against any job description locally to get an instant % keyword match score and missing-skills list.", icon: Target, href: "/tools/resume-match", methodology: ["pmp", "agile"], phase: ["planning"] },
   { title: "Aligile Maturity Assessment", desc: "Score your team across all 6 Aligile Pillars (L1–L4) with a live Radar Chart and 90-day rollout gaps.", icon: Sparkles, href: "/tools/aligile-maturity", methodology: ["agile", "scrum"], phase: ["initiation", "monitoring", "review-close"] },
   { title: "PMP® Earned Value (EVM) Calculator", desc: "Calculate CPI, SPI, CV, SV, EAC, ETC, VAC, and TCPI with instant budget and schedule health alerts.", icon: Calculator, href: "/tools/evm-calculator", methodology: ["pmp"], phase: ["monitoring"] },
@@ -218,42 +219,57 @@ const ToolsIndex = () => {
 
           {/* Tools Grid */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filtered.map((t) => (
-              <Link
-                key={t.href}
-                to={t.href}
-                className="editorial-card-hover p-6 flex flex-col justify-between gap-5 group"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-3 mb-4">
-                    <div className="w-10 h-10 rounded-md bg-muted flex items-center justify-center text-gold-dark group-hover:bg-[hsl(222,28%,8%)] group-hover:text-[hsl(42,56%,62%)] transition-colors">
-                      <t.icon size={18} />
+            {filtered.map((t) => {
+              const cardInner = (
+                <>
+                  <div>
+                    <div className="flex items-center justify-between gap-3 mb-4">
+                      <div className="w-10 h-10 rounded-md bg-muted flex items-center justify-center text-gold-dark group-hover:bg-[hsl(222,28%,8%)] group-hover:text-[hsl(42,56%,62%)] transition-colors">
+                        <t.icon size={18} />
+                      </div>
+                      <div className="flex flex-wrap justify-end gap-1.5">
+                        {t.methodology.map((m) => (
+                          <span
+                            key={m}
+                            className="px-2 py-0.5 rounded-sm bg-muted text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground/75 font-sans"
+                          >
+                            {METHODOLOGY_NAMES[m]}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                    <div className="flex flex-wrap justify-end gap-1.5">
-                      {t.methodology.map((m) => (
-                        <span
-                          key={m}
-                          className="px-2 py-0.5 rounded-sm bg-muted text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground/75 font-sans"
-                        >
-                          {METHODOLOGY_NAMES[m]}
-                        </span>
-                      ))}
-                    </div>
+                    <h2 className="font-serif text-2xl font-semibold text-foreground group-hover:text-gold-dark transition-colors">
+                      {t.title}
+                    </h2>
+                    <p className="mt-2 text-sm text-muted-foreground font-sans leading-relaxed">
+                      {t.desc}
+                    </p>
                   </div>
-                  <h2 className="font-serif text-2xl font-semibold text-foreground group-hover:text-gold-dark transition-colors">
-                    {t.title}
-                  </h2>
-                  <p className="mt-2 text-sm text-muted-foreground font-sans leading-relaxed">
-                    {t.desc}
-                  </p>
-                </div>
 
-                <div className="pt-4 border-t border-border/60 flex items-center justify-between text-xs font-semibold uppercase tracking-[0.14em] text-foreground group-hover:text-gold-dark transition-colors">
-                  <span>Launch Tool</span>
-                  <ArrowRight size={13} />
-                </div>
-              </Link>
-            ))}
+                  <div className="pt-4 border-t border-border/60 flex items-center justify-between text-xs font-semibold uppercase tracking-[0.14em] text-foreground group-hover:text-gold-dark transition-colors">
+                    <span>Launch Tool</span>
+                    <ArrowRight size={13} />
+                  </div>
+                </>
+              );
+              return t.native ? (
+                <a
+                  key={t.href}
+                  href={t.href}
+                  className="editorial-card-hover p-6 flex flex-col justify-between gap-5 group"
+                >
+                  {cardInner}
+                </a>
+              ) : (
+                <Link
+                  key={t.href}
+                  to={t.href}
+                  className="editorial-card-hover p-6 flex flex-col justify-between gap-5 group"
+                >
+                  {cardInner}
+                </Link>
+              );
+            })}
           </div>
         </div>
       </main>

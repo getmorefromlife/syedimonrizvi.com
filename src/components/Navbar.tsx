@@ -13,6 +13,7 @@ interface ProjectLink {
   subtitle: string;
   href: string;
   external?: boolean;
+  native?: boolean;
 }
 
 const navLinks: NavItem[] = [
@@ -23,6 +24,12 @@ const navLinks: NavItem[] = [
 ];
 
 const projectLinks: ProjectLink[] = [
+  {
+    label: "Ruvi",
+    subtitle: "Free PM, Agile, Scrum, Delivery & SAP CV studio",
+    href: "/ruvi",
+    native: true,
+  },
   {
     label: "SukhanStudio.com",
     subtitle: "Urdu poetry scansion, rhyme & arooz platform",
@@ -45,11 +52,6 @@ const projectLinks: ProjectLink[] = [
     label: "34 Agile & PMP® Tools",
     subtitle: "Aligile diagnostic, EVM, RAID & calculators",
     href: "/tools",
-  },
-  {
-    label: "Free ATS Resume Studio",
-    subtitle: "AI importer, local folder vault & Gmail cover letter",
-    href: "/tools/resume-studio",
   },
   {
     label: "Mercer & Mills",
@@ -177,6 +179,16 @@ const Navbar = () => {
                         </div>
                         <ExternalLink size={13} className="shrink-0 text-gold-dark mt-1" />
                       </a>
+                    ) : l.native ? (
+                      <a
+                        key={l.href}
+                        href={l.href}
+                        onClick={() => setProjectsOpen(false)}
+                        className="block px-4 py-3 hover:bg-muted/60 transition-colors"
+                      >
+                        <span className="block text-sm font-semibold text-foreground">{l.label}</span>
+                        <span className="block text-xs text-muted-foreground mt-0.5">{l.subtitle}</span>
+                      </a>
                     ) : (
                       <Link
                         key={l.href}
@@ -255,6 +267,15 @@ const Navbar = () => {
                       >
                         <span>{l.label}</span>
                         <ExternalLink size={13} className="text-gold-dark" />
+                      </a>
+                    ) : l.native ? (
+                      <a
+                        key={l.href}
+                        href={l.href}
+                        onClick={() => setOpen(false)}
+                        className="text-sm font-semibold text-foreground hover:text-primary"
+                      >
+                        {l.label}
                       </a>
                     ) : (
                       <Link

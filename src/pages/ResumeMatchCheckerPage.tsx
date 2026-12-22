@@ -127,12 +127,12 @@ export default function ResumeMatchCheckerPage() {
                   </span>
                 </div>
               </div>
-              <Link
-                to="/tools/resume-studio"
+              <a
+                href="/ruvi"
                 className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity"
               >
-                Tailor in ATS Resume Studio
-              </Link>
+                Tailor in Ruvi
+              </a>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">

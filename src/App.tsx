@@ -45,8 +45,14 @@ import AligileMaturityAssessment from "./tools/AligileMaturityAssessment";
 import EVMCalculator from "./tools/EVMCalculator";
 import RiskMatrixRAID from "./tools/RiskMatrixRAID";
 import MoSCoWPrioritizer from "./tools/MoSCoWPrioritizer";
-import ResumeStudioPage from "./pages/ResumeStudioPage";
 import ResumeMatchCheckerPage from "./pages/ResumeMatchCheckerPage";
+
+const RuviRedirect = () => {
+  if (typeof window !== "undefined") {
+    window.location.replace("/ruvi");
+  }
+  return null;
+};
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -66,8 +72,8 @@ const App = () => (
           <Route path="/studio" element={<><Navbar /><StudioPage /><Footer /></>} />
           <Route path="/contact" element={<><Navbar /><ContactPage /><Footer /></>} />
           <Route path="/tools" element={<ToolsIndex />} />
-          <Route path="/tools/resume-studio" element={<ResumeStudioPage />} />
-          <Route path="/resume-studio" element={<ResumeStudioPage />} />
+          <Route path="/tools/resume-studio" element={<RuviRedirect />} />
+          <Route path="/resume-studio" element={<RuviRedirect />} />
           <Route path="/tools/resume-match" element={<ResumeMatchCheckerPage />} />
           <Route path="/tools/velocity" element={<VelocityPage />} />
           <Route path="/tools/burndown" element={<BurndownPage />} />
